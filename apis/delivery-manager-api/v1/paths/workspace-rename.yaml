@@ -1,0 +1,59 @@
+x-akamai:
+  file-path: paths/workspace-rename.yaml
+  path-for-file: /workspaces/{workspaceName}/rename
+x-akamai-descriptor-tools:
+  group: Workspace Rename
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-rename-workspace
+  summary: Rename a workspace
+  tags:
+  - Workspaces
+  description: |
+    This operation renames an existing workspace you initially create on a [POST](https://techdocs.akamai.com/delivery-manager/reference/post-create-workspace) request. A workspace is an organizational unit that contains all configuration components for your application or service, keeping its settings isolated from others within the same account.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/workspace-rename-request.json
+        schema:
+          $ref: ../schemas/workspace-rename-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the renamed workspace, which you can GET at the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-rename-response.json
+          schema:
+            $ref: ../schemas/workspace-rename-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    413:
+      $ref: ../errors/413.yaml
+    415:
+      $ref: ../errors/415.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

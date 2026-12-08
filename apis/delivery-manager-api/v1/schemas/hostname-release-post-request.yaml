@@ -1,0 +1,50 @@
+type: object
+description: |
+  Request body for releasing hostnames from a Delivery Manager environment.
+x-akamai:
+  file-path: schemas/hostname-release-post-request.yaml
+required:
+- accountId
+- network
+- fileId
+- hostnames
+properties:
+  accountId:
+    type: string
+    description: |
+      The account ID owning the ARL file. Must match the S2S caller's account context.
+  emailAddresses:
+    type: array
+    description: |
+      Notification recipients. Not used when isPretend=true.
+    items:
+      type: string
+  fileId:
+    type: integer
+    description: |
+      The ARL file ID. Resolves to a single DM environment.
+  hostnames:
+    type: array
+    description: |
+      Hostnames to release. A `*.` prefix denotes a wildcard hostname.
+    minItems: 1
+    maxItems: 999
+    items:
+      type: string
+  ignoreHttpErrors:
+    type: boolean
+    description: |
+      Whether to ignore downstream ACE/Tower HTTP errors during activation. Not used when isPretend=true.
+    default: false
+  network:
+    type: string
+    description: |
+      The target activation network.
+    enum:
+    - STAGING
+    - PRODUCTION
+  notes:
+    type: string
+    description: |
+      Audit notes. Not used when isPretend=true.
+$schema: http://json-schema.org/draft-04/schema#

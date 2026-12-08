@@ -1,0 +1,46 @@
+type: object
+x-akamai:
+  file-path: schemas/environments-get-response.yaml
+required:
+- environments
+properties:
+  environments:
+    type: array
+    description: |
+      Lists all environments for a workspace, available within an `items` array, including active versions and the latest version. Environments are isolated variants of an application or service at a specific stage of its lifecycle, such as development, testing, or production.
+    items:
+      type: object
+      required:
+      - environmentName
+      - profile
+      properties:
+        tags:
+          $ref: tags.yaml
+        activeVersions:
+          type: array
+          items:
+            $ref: environment-active-version-details.yaml
+        createdTime:
+          $ref: date-time.yaml
+        displayName:
+          type: string
+          description: |
+            Name of the environment visible in the Control Center application. You can change this value without affecting the `environmentName`.
+        environmentName:
+          type: string
+          description: |
+            Name of the environment that uniquely identifies it within a workspace.
+          allOf:
+          - $ref: identifier-name-pattern.yaml
+        latestVersion:
+          type: integer
+          description: |
+            Specifies the most recent version created in the environment. This version may not be active on any network, and you can still [edit](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version) it. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings.
+          minimum: 1
+        modifiedTime:
+          $ref: date-time.yaml
+        profile:
+          $ref: profile.yaml
+  links:
+    $ref: pagination-links.yaml
+$schema: http://json-schema.org/draft-04/schema#

@@ -1,0 +1,60 @@
+type: array
+description: |
+  Determines the sequence in which edge servers execute rule sets during delivery. The rule sets execute in the order they appear in this list, with more specific rule sets overriding more general ones.
+x-akamai:
+  file-path: schemas/ruleset-order.yaml
+minItems: 1
+items:
+  type: object
+  required:
+  - ruleSetName
+  - enabled
+  - namespace
+  properties:
+    version:
+      $ref: version.yaml
+    enabled:
+      type: boolean
+      description: |
+        Indicates whether the rule set applies to this environment version. If a rule set is disabled, it doesn't execute, but it remains in the list to maintain the execution order of other rule sets.
+    namespace:
+      type: string
+      description: |
+        Specifies the type of rule or rule set, which determines where you define it and how you can use it across environments.
+
+        <details>
+        <summary>
+        Show details on supported values
+        </summary>
+        <ul>
+        <li><code>INLINE_RULES</code>. Inline rules for rapid execution and simple setups that don't need to be shared. Defined and only available within a single environment.</li>
+        <li><code>CUSTOM_RULES</code>. A versioned, modular rule set defining logic for a single environment. You can use it to delegate configuration ownership across different feature teams, and rapidly test complex logic on demand without risking accidental changes to parallel environments. To reuse custom rule logic across several workspaces or environments within a contract, you can upgrade them to <code>SHARED_RULES</code>.</li>
+        <li><code>SHARED_RULES</code>. A versioned, modular rule set available to all workspaces and environments in a contract. Shared rule sets help you create common, iterable policies or organizational standards across environments.</li>
+        <li><code>SYSTEM_RULES</code>. A versioned, modular, and pre-defined rule set based on industry best practices and product optimizations. Preconfigured rule sets apply default values that you can customize to fit your specific needs.</li>
+        <li><code>ACCOUNT_RULES</code>. A versioned, modular rule set defined at the account level that applies to all configurations within that account. You can use it to enforce global delivery standards for traffic control, security headers, and logging.</li>
+        </ul>
+        </details>
+      x-akamai:
+        enum-descriptions:
+          ACCOUNT_RULES: |
+            A versioned, modular rule set defined at the account level that applies to all configurations within that account. You can use it to enforce global delivery standards for traffic control, security headers, and logging.
+          CUSTOM_RULES: |
+            A versioned, modular rule set defining logic for a single environment. You can use it to delegate configuration ownership across different feature teams, and rapidly test complex logic on demand without risking accidental changes to parallel environments. To reuse custom rule logic across several workspaces or environments within a contract, you can upgrade them to `SHARED_RULES`.
+          INLINE_RULES: |
+            Inline rules for rapid execution and simple setups that don't need to be shared. Defined and only available within a single environment.
+          SHARED_RULES: |
+            A versioned, modular rule set available to all workspaces and environments in a contract. Shared rule sets help you create common, iterable policies or organizational standards across environments.
+          SYSTEM_RULES: |
+            A versioned, modular, and pre-defined rule set based on industry best practices and product optimizations. Preconfigured rule sets apply default values that you can customize to fit your specific needs.
+      enum:
+      - INLINE_RULES
+      - CUSTOM_RULES
+      - SHARED_RULES
+      - SYSTEM_RULES
+      - ACCOUNT_RULES
+    ruleSetName:
+      type: string
+      description: |
+        Name of your custom rule set, unique within an environment and workspace.
+      allOf:
+      - $ref: identifier-name-pattern.yaml

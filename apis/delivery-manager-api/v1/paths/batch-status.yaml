@@ -1,0 +1,30 @@
+x-akamai:
+  file-path: paths/batch-status.yaml
+  path-for-file: /batch/status/{statusId}
+x-akamai-descriptor-tools:
+  displayName: batch
+  group: Batch
+parameters:
+- $ref: ../parameters/status-id-path.yaml
+get:
+  operationId: get-batch-status
+  summary: Get a batch of operations
+  tags:
+  - Batch operations
+  description: |
+    This operation gets the status of a batch operation and, once the processing completes, returns the result of each operation in the order you submitted them.
+  responses:
+    200:
+      description: |
+        The response shows the status of the batch operation.
+      headers:
+        Retry-After:
+          $ref: ../headers/retry-after.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/batch-status-get-response.json
+          schema:
+            $ref: ../schemas/batch-status-get-response.yaml
+  x-dm-auth:
+    mode: MANUAL

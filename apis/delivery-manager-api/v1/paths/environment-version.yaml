@@ -1,0 +1,79 @@
+x-akamai:
+  file-path: paths/environment-version.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/{version}
+x-akamai-descriptor-tools:
+  displayName: environmentVersion
+  group: Environment Version
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-environment-version
+  summary: Get an environment version
+  tags:
+  - Environment versions
+  description: |
+    This operation gets details for a version of your environment. You can modify a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings. An environment is a variant of an application or service in a given lifecycle stage, such as development, testing, or production. You create versions to experiment with rule settings and iterate without affecting other environments. Environment versions isolate different settings for your service until you explicitly promote them to production. Each environment version maintains its own change history of rule sets.
+  responses:
+    200:
+      description: |
+        The response shows the requested environment version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-version-get-response.json
+          schema:
+            $ref: ../schemas/environment-version-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-update-environment-version
+  summary: Update an environment version
+  tags:
+  - Environment versions
+  description: |
+    This operation modifies the origins and rule sets of your existing environment version. You can modify the default rule set that applies to all requests for your application or service, add or remove rule sets and origins you want to apply to your version, and change the order in which rule sets execute. You can modify a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/environment-version-put-request.json
+        schema:
+          $ref: ../schemas/environment-version-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated environment version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-version-put-response.json
+          schema:
+            $ref: ../schemas/environment-version-put-response.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'
+  x-dm-ramd: true

@@ -1,0 +1,51 @@
+x-akamai:
+  file-path: paths/environment-version-copy.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/{version}/copy
+x-akamai-descriptor-tools:
+  displayName: environmentVersionCopy
+  group: Environment Version Copy
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+post:
+  operationId: post-environment-version-copy
+  summary: Copy an environment version
+  tags:
+  - Environment versions
+  description: |
+    This operation creates a new version within the same environment, carrying over the content of the version you specify. Use it to keep working after a version is activated. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version) a version until you activate it, after which you copy it to continue editing. To start from content you supply yourself instead of an existing version, [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a version. To copy a version into a brand-new environment rather than a new version of this one, run the [clone](https://techdocs.akamai.com/delivery-manager/reference/post-environment-version-clone-as-new-environment) operation.
+
+    The copy upgrades to the latest rule format, and any draft custom rule set versions it references are copied with it. Optionally pass `copyFromVersionEtag` to guard against concurrent edits. If it doesn't match the source version's current content hash, the operation returns a [409](https://techdocs.akamai.com/delivery-manager/reference/409) error rather than copying a version that changed since you read it.
+
+    The operation can return a 422 resource quota problem if creating an environment or custom rule set version would exceed that object's configurable `versions_per_object` limit, which defaults to 400 existing versions. The problem includes `limitKey`, `limit`, and `current`. Checks are best effort under concurrent requests.
+
+    A [409](https://techdocs.akamai.com/delivery-manager/reference/409) error with problem type `environment-version-clone-conflict` is a separate, transient case. The conflict is retryable, so retry the copy request after it clears.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/environment-version-copy-request.json
+        schema:
+          $ref: ../schemas/environment-version-copy-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the copied environment version, which you can GET at the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-version-create-response.json
+          schema:
+            $ref: ../schemas/environment-version-create-response.yaml
+    409:
+      $ref: ../errors/409.yaml
+    422:
+      $ref: ../errors/422.yaml
+  x-dm-auth:
+    mode: MANUAL
+  x-dm-ramd: true

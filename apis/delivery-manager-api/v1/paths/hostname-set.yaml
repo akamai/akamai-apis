@@ -1,0 +1,85 @@
+x-akamai:
+  file-path: paths/hostname-set.yaml
+  path-for-file: /workspaces/{workspaceName}/hostname-sets/{hostnameSetName}
+x-akamai-descriptor-tools:
+  displayName: hostnameSet
+  group: Hostname Set
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/hostname-set-name-path.yaml
+get:
+  operationId: get-hostname-set
+  summary: Get a hostname set
+  tags:
+  - Service hostnames
+  description: |
+    This operation gets details for the latest version of a service hostname set and indicates which versions are currently active on the staging and production networks. Service hostnames are fully qualified domain names (FQDN) that resolve requests from a client to the Akamai edge server and identify traffic rules. You group hostnames into sets to centrally manage shared settings, including certificates, edge hostname assignments, and TLS, for reuse across environments.
+  responses:
+    200:
+      description: |
+        The response shows the details of the requested service hostname set.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-set-get-response.json
+          schema:
+            $ref: ../schemas/hostname-set-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: HOSTNAME_SET
+    target:
+      hostnameSetName: '{hostnameSetName}'
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-update-hostname-set
+  summary: Update a service hostname set
+  tags:
+  - Service hostnames
+  description: |
+    This operation modifies additional group assignments for a service hostname set.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/hostname-set-put-request.json
+        schema:
+          $ref: ../schemas/hostname-set-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated service hostname set.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-set-put-response.json
+          schema:
+            $ref: ../schemas/hostname-set-put-response.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: HOSTNAME_SET
+    target:
+      hostnameSetName: '{hostnameSetName}'
+      workspaceName: '{workspaceName}'
+delete:
+  operationId: delete-hostname-set
+  summary: Delete the hostname set
+  tags:
+  - Service hostnames
+  description: |
+    This operation deletes a service hostname set, which you can only do after removing any references to it from routes or environments.
+  responses:
+    204:
+      description: |
+        Successfully deleted the service hostname set.
+  x-dm-auth:
+    action: DELETE
+    mode: PRE_AUTH
+    objectType: HOSTNAME_SET
+    target:
+      hostnameSetName: '{hostnameSetName}'
+      workspaceName: '{workspaceName}'

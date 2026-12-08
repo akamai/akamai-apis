@@ -1,0 +1,75 @@
+x-akamai:
+  file-path: paths/activations.yaml
+  path-for-file: /workspaces/{workspaceName}/activations
+x-akamai-descriptor-tools:
+  displayName: activations
+  group: Activations
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-create-activation
+  summary: Create an activation
+  tags:
+  - Activations
+  description: |
+    This operation deploys the specified environment and service hostname set versions to `AKAMAI_STAGING` for an isolated test network that mirrors the final deployment, `AKAMAI_PRODUCTION` for the public-facing network handling live traffic for your edge service, or `AKAMAI_DEVELOPMENT` for test traffic to an environment with the `DEVELOPMENT` profile. Once active, the service hostname sets route traffic to the edge servers running the environment version, which contain the configuration for your application or service. To monitor the activation's asynchronous process, GET the URL provided in the `Location` header.
+
+    The `network` you choose has to match the target environment's profile. An environment with the `DEVELOPMENT` profile activates only on `AKAMAI_DEVELOPMENT`, and that network accepts only environments with that profile. Service hostname sets don't follow this rule, so routing test traffic to a `DEVELOPMENT` environment takes two activations: the environment version on `AKAMAI_DEVELOPMENT`, and the service hostname set version on `AKAMAI_STAGING`.
+
+    Activating hostname sets checks the configurable `hosts_per_account` limit, which defaults to 35,000 distinct hostnames across the account. Usage is counted case-insensitively from active staging and production versions and active development routes; development deactivations remain counted until successful. At or above the limit, an activation introducing hostnames not already counted returns a 422 resource quota problem. The check is best effort: a batch starting below the limit or concurrent activations can exceed it.
+  parameters:
+  - $ref: ../parameters/pause-before-activating-query.yaml
+  - $ref: ../parameters/include-raw-messages-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/activation-create-request.json
+        schema:
+          $ref: ../schemas/activation-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new activation, which you can GET at the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/activation-create-response.json
+          schema:
+            $ref: ../schemas/activation-create-response.yaml
+    422:
+      $ref: ../errors/resource-quota-422.yaml
+    429:
+      $ref: ../errors/activation-quota-429.yaml
+  x-dm-auth:
+    mode: MANUAL
+get:
+  operationId: get-activations-list
+  summary: List activations
+  tags:
+  - Activations
+  description: |
+    Lists activations for a workspace, optionally filtered by environment, network, pending state, or available action.
+  parameters:
+  - $ref: ../parameters/environment-name-query.yaml
+  - $ref: ../parameters/activation-network-query.yaml
+  - $ref: ../parameters/pending-query.yaml
+  - $ref: ../parameters/available-action-query.yaml
+  responses:
+    200:
+      description: |
+        The response lists activations matching the specified filters.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/activations-list-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

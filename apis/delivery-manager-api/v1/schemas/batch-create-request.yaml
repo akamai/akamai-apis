@@ -1,0 +1,48 @@
+type: object
+x-akamai:
+  file-path: schemas/batch-create-request.yaml
+required:
+- commands
+properties:
+  commands:
+    type: array
+    description: |
+      The sequence of operations to execute in batch. Each command represents a single API request, and the batch processes them in order. If any command fails, the batch rolls back all changes made by previous commands, ensuring the entire batch is treated as a single transaction.
+    minItems: 1
+    items:
+      type: object
+      required:
+      - commandName
+      - method
+      - url
+      properties:
+        requestBody:
+          type: object
+          description: |
+            The JSON payload for the command, required for `POST` and `PUT` methods. This body contains the data needed to create or update the resource as specified by the command's URL and method.
+        url:
+          type: string
+          description: |
+            The resource URL the command targets, relative to the API base path. Include any query parameters the target operation requires. For example, [Patch hostname sets with a development environment](https://techdocs.akamai.com/delivery-manager/reference/post-hostname-sets-batch-patch) requires `matchTargetEnvironment`.
+        commandName:
+          type: string
+          description: |
+            A unique name for the command within the batch. You can reference the command's result in subsequent commands to chain operations together.
+        method:
+          type: string
+          description: |
+            The HTTP method for the command, indicating the type of operation to perform. Set this to `POST` to create resources, `PUT` to update resources, or `DELETE` to remove resources.
+          enum:
+          - POST
+          - PUT
+          - DELETE
+        requestHeaders:
+          type: array
+          items:
+            type: object
+            properties:
+              headerName:
+                type: string
+              headerValue:
+                type: string
+$schema: http://json-schema.org/draft-04/schema#

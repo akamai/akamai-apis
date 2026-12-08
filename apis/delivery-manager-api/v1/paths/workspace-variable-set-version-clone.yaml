@@ -1,0 +1,56 @@
+x-akamai:
+  file-path: paths/workspace-variable-set-version-clone.yaml
+  path-for-file: /workspaces/{workspaceName}/variable-set/versions/{version}/clone
+x-akamai-descriptor-tools:
+  displayName: workspaceVariableSetVersionClone
+  group: Workspace Variable Set Version Clone
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+- $ref: ../parameters/if-match-header.yaml
+post:
+  operationId: post-variables-version-clone
+  summary: Clone a variable set version
+  tags:
+  - Workspace variables
+  description: |
+    This operation creates a new variable set version based on an existing version you specify. You define global variables at the workspace level, setting overrides in specific environments as needed.
+  responses:
+    201:
+      description: |
+        The response shows the new variable set version, which you can GET at the URL in the `Location` header.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-variable-set-version-clone-response.json
+          schema:
+            $ref: ../schemas/workspace-variable-set-version-clone-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    413:
+      $ref: ../errors/413.yaml
+    415:
+      $ref: ../errors/415.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

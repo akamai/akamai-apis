@@ -1,0 +1,28 @@
+type: object
+x-akamai:
+  file-path: schemas/hostname-sets-batch-patch-request.yaml
+required:
+- hostnameSets
+- patches
+properties:
+  hostnameSets:
+    type: array
+    description: |
+      The hostname sets to patch.
+    minItems: 1
+    items:
+      type: object
+      required:
+      - hostnameSetName
+      properties:
+        hostnameSetName:
+          type: string
+          description: |
+            Name of the hostname set to patch.
+          allOf:
+          - $ref: identifier-name-pattern.yaml
+  patches:
+    type: array
+    description: |
+      Restricted JSON-Patch operations applied to each selected version (a locked copy of the active `AKAMAI_STAGING` version, the editable latest version, or a locked copy of the locked latest version). Only `add` to `/targetDevTestEnvironments` (union) is supported. Values may be literal environment names or `{{commandName.field}}` references to earlier commands in the same batch.
+$schema: http://json-schema.org/draft-04/schema#

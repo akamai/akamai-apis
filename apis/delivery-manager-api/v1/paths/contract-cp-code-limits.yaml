@@ -1,0 +1,43 @@
+x-akamai:
+  file-path: paths/contract-cp-code-limits.yaml
+  path-for-file: /contracts/{contractId}/cp-code-limits
+x-akamai-descriptor-tools:
+  displayName: contractCpCodeLimits
+  group: Contract Cp Code Limits
+parameters:
+- $ref: ../parameters/contract-id-path.yaml
+get:
+  operationId: get-contract-cp-code-limits
+  summary: Get CP code limits for a contract
+  tags:
+  - Contracts
+  description: |
+    This operation gets the CP code limit that applies to a contract, and how many CP codes you can still create. Akamai assigns content provider (CP) codes to track the traffic your application or service delivers. You apply CP codes in your rule sets to separate the traffic you want to account for independently, then use them to break out usage in your billing and traffic reports.
+  responses:
+    200:
+      description: |
+        The response shows the limit, the remaining capacity, and the scope the limit applies to.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/contract-cp-code-limits-response.json
+          schema:
+            $ref: ../schemas/contract-cp-code-limits-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    406:
+      $ref: ../errors/406.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

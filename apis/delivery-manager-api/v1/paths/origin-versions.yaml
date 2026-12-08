@@ -1,0 +1,64 @@
+x-akamai:
+  file-path: paths/origin-versions.yaml
+  path-for-file: /origins/{originName}/versions
+x-akamai-descriptor-tools:
+  displayName: originVersions
+  group: Origin Versions
+parameters:
+- $ref: ../parameters/origin-name-path.yaml
+post:
+  operationId: post-create-origin-version
+  summary: Create a new origin version
+  tags:
+  - Origin versions
+  description: |
+    This operation creates a new version of the origin configuration. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-origin-version) a version until it's activated as part of an environment activation. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-origin-version) a new one to edit its settings. An origin specifies where the authoritative version of your application or service is available. You define origins as a combination of basic network settings like DNS name, hostname or IP, and port, and use environment rule sets to specify advanced settings, such as connection timeouts.
+  parameters:
+  - $ref: ../parameters/reuse-versions-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/origin-version-create-request.json
+        schema:
+          $ref: ../schemas/origin-version-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new origin version, which you can GET at the URL in the `Location` header.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-version-create-response.json
+          schema:
+            $ref: ../schemas/origin-version-create-response.yaml
+  x-dm-auth:
+    mode: MANUAL
+get:
+  operationId: get-origin-versions
+  summary: List origin versions
+  tags:
+  - Origin versions
+  description: |
+    This operation lists all versions of an origin.  You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-origin-version) a version until it's activated as part of an environment activation. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-origin-version) a new one to edit its settings. An origin specifies where the authoritative version of your application or service is available. You define origins as a combination of basic network settings like DNS name, hostname or IP, and port, and use environment rule sets to specify advanced settings, such as connection timeouts.
+  parameters:
+  - $ref: ../parameters/page-size-query.yaml
+  - $ref: ../parameters/page-query.yaml
+  responses:
+    200:
+      description: |
+        The response lists all versions of an origin.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-versions-get-response.json
+          schema:
+            $ref: ../schemas/origin-versions-get-response.yaml
+  x-dm-auth:
+    mode: MANUAL

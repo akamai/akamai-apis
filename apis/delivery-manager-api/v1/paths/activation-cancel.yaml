@@ -1,0 +1,40 @@
+x-akamai:
+  file-path: paths/activation-cancel.yaml
+  path-for-file: /workspaces/{workspaceName}/activations/{activationId}/cancel
+x-akamai-descriptor-tools:
+  displayName: activationCancel
+  group: Activations
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/activation-id-path.yaml
+post:
+  operationId: post-cancel-activation
+  summary: Cancel an activation
+  tags:
+  - Activations
+  description: |
+    This operation cancels an activation during a validation or initial staged and rollout phases. It succeeds when the activation is in one of these statuses: `ACCEPTED`, `PENDING_VALIDATION`, `FAILED_VALIDATION`, `STAGED`, `PENDING_FULL_ROLLOUT`, or `PENDING_MONITORING`. Other statuses result in a [409](https://techdocs.akamai.com/delivery-manager/reference/409) error. Targeting activations in an `ERROR` state also return a [409](https://techdocs.akamai.com/delivery-manager/reference/409) error, as they're operationally equivalent to cancelled ones.
+
+    To withdraw an activation and permanently delete its record, run the [Withdraw an activation before it starts](https://techdocs.akamai.com/delivery-manager/reference/delete-activation) operation.
+  responses:
+    200:
+      description: |
+        The response shows the canceled activation.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/activation-cancel-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    409:
+      $ref: ../errors/409.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

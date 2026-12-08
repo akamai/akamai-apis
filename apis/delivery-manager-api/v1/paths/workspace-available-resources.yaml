@@ -1,0 +1,33 @@
+x-akamai:
+  file-path: paths/workspace-available-resources.yaml
+  path-for-file: /workspaces/{workspaceName}/available-resources
+x-akamai-descriptor-tools:
+  group: Workspace Available Resources
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+get:
+  operationId: get-workspace-available-resources
+  summary: Get available resources
+  tags:
+  - Workspaces
+  description: |
+    Gets all resources available to a specific workspace, including those shared across multiple workspaces. Use this to identify available resources and understand their relationships within the workspace context.
+  parameters:
+  - $ref: ../parameters/environment-name-query.yaml
+  - $ref: ../parameters/resource-types-query.yaml
+  responses:
+    200:
+      description: |
+        The response shows all resources related to the specified workspace.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-available-resources-response.json
+          schema:
+            $ref: ../schemas/workspace-available-resources-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

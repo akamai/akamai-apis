@@ -1,0 +1,27 @@
+type: string
+description: |
+  A warning describing a condition that makes the DEVELOPMENT environment's test DNS hostname unavailable or unreliable for spoofed test requests.
+
+  <details>
+  <summary>
+  Show details on supported values
+  </summary>
+  <ul>
+  <li><code>HOSTNAME_WITH_EDGEIP_BINDING</code>. At least one edge hostname routed to the active <code>DEVELOPMENT</code> environment has Edge IP Binding enabled, which doesn't yield a test DNS hostname. If <code>testDnsHostname</code> is present, your test requests still reach the environment through another routed edge hostname, but they won't exercise Edge IP Binding. If it's absent, this indicates every routed edge hostname uses Edge IP Binding and <code>testDnsHostname</code> couldn't be computed. Route a service hostname set version that includes one without it.</li>
+  <li><code>HOSTNAME_NOT_DEPLOYED_STAGING</code>. At least one service hostname set version routed to the active <code>DEVELOPMENT</code> environment isn't deployed to the <code>AKAMAI_STAGING</code> network. This happens in two cases. Either there isn't any version of that service hostname set active on <code>AKAMAI_STAGING</code>, or the routed version differs from the version that's active there. A routed version counts as deployed when it matches the active version's content exactly, with the same hostnames and settings. Activate the service hostname set version on the <code>AKAMAI_STAGING</code> network, then re-read the environment.</li>
+  <li><code>TEST_DNS_HOSTNAME_NOT_AVAILABLE</code>. The <code>testDnsHostname</code> couldn't be computed. This can occur when the usable edge hostname is missing map assignment data, all routed edge hostnames have Edge IP Binding enabled, no edge hostnames are routed to the environment, or the required downstream lookup failed. Check the other warnings in this array first, as they usually identify the cause.</li>
+  </ul>
+  </details>
+x-akamai:
+  enum-descriptions:
+    HOSTNAME_NOT_DEPLOYED_STAGING: |
+      At least one service hostname set version routed to the active `DEVELOPMENT` environment isn't deployed to the `AKAMAI_STAGING` network. This happens in two cases. Either there isn't any version of that service hostname set active on `AKAMAI_STAGING`, or the routed version differs from the version that's active there. A routed version counts as deployed when it matches the active version's content exactly, with the same hostnames and settings. Activate the service hostname set version on the `AKAMAI_STAGING` network, then re-read the environment.
+    HOSTNAME_WITH_EDGEIP_BINDING: |
+      At least one edge hostname routed to the active `DEVELOPMENT` environment has Edge IP Binding enabled, which doesn't yield a test DNS hostname. If `testDnsHostname` is present, your test requests still reach the environment through another routed edge hostname, but they won't exercise Edge IP Binding. If it's absent, this indicates every routed edge hostname uses Edge IP Binding and `testDnsHostname` couldn't be computed. Route a service hostname set version that includes one without it.
+    TEST_DNS_HOSTNAME_NOT_AVAILABLE: |
+      The `testDnsHostname` couldn't be computed. This can occur when the usable edge hostname is missing map assignment data, all routed edge hostnames have Edge IP Binding enabled, no edge hostnames are routed to the environment, or the required downstream lookup failed. Check the other warnings in this array first, as they usually identify the cause.
+  file-path: schemas/development-test-access-warning.yaml
+enum:
+- HOSTNAME_WITH_EDGEIP_BINDING
+- HOSTNAME_NOT_DEPLOYED_STAGING
+- TEST_DNS_HOSTNAME_NOT_AVAILABLE

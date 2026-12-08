@@ -1,0 +1,63 @@
+x-akamai:
+  file-path: paths/activation.yaml
+  path-for-file: /workspaces/{workspaceName}/activations/{activationId}
+x-akamai-descriptor-tools:
+  displayName: activation
+  group: Activations
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/activation-id-path.yaml
+get:
+  operationId: get-activation
+  summary: Get an activation
+  tags:
+  - Activations
+  description: |-
+    This operation gets details of a specified activation. You typically get an activation from the URL in the `Location` header after initiating a new activation to monitor its `activationStatus`.
+    **Note:** To reduce errors, avoid calling this API with separate clients on the same data. Avoid frequently polling status values. Instead, progressively increase the delay between calls.
+  parameters:
+  - $ref: ../parameters/include-validation-results-query.yaml
+  responses:
+    200:
+      description: |
+        The response shows details of the requested activation.
+      headers:
+        Retry-After:
+          $ref: ../headers/retry-after.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/activation-get-response.json
+          schema:
+            $ref: ../schemas/activation-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'
+delete:
+  operationId: delete-activation
+  summary: Withdraw an activation before it starts
+  tags:
+  - Activations
+  description: |
+    This operation withdraws an activation and permanently deletes its record, which you can only do before the activation is submitted to the network. It succeeds only when the activation is in the `ACCEPTED`, `PENDING_VALIDATION`, `FAILED_VALIDATION`, or `STAGED` status. Unlike the [Cancel an activation](https://techdocs.akamai.com/delivery-manager/reference/post-cancel-activation) operation, this operation releases the environment version and hostname set versions the activation locked, unless another activation already holds them, and it removes the activation record rather than marking it `ABORTED`. A subsequent GET for the same activation ID returns a [404](https://techdocs.akamai.com/delivery-manager/reference/404) error. Activations in any other status, including those already `ABORTED`, return a [409](https://techdocs.akamai.com/delivery-manager/reference/409) error. Run the [Cancel an activation](https://techdocs.akamai.com/delivery-manager/reference/post-cancel-activation) operation for activations that have progressed further.
+  responses:
+    204:
+      description: |
+        The activation was successfully withdrawn and its record deleted.
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    409:
+      $ref: ../errors/409.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

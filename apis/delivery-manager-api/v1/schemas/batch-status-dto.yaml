@@ -1,0 +1,114 @@
+type: object
+x-akamai:
+  file-path: schemas/batch-status-dto.yaml
+required:
+- statusId
+- batchStatus
+- startTime
+- statusDetails
+properties:
+  batchStatus:
+    type: string
+    description: |
+      The current status of the batch operation. The status progresses through several stages as the batch processes.
+
+      <details>
+      <summary>
+      Show details on supported values
+      </summary>
+      <ul>
+      <li><code>PENDING</code>. The batch has just been created.</li>
+      <li><code>PROCESSING</code>. The operations are being executed.</li>
+      <li><code>COMPLETE</code>. All operations executed successfully.</li>
+      <li><code>ERROR</code>. One or more operations failed during processing. The batch rolls back all changes made by previous commands.</li>
+      </ul>
+      </details>
+    x-akamai:
+      enum-descriptions:
+        COMPLETE: |
+          All operations executed successfully.
+        ERROR: |
+          One or more operations failed during processing. The batch rolls back all changes made by previous commands.
+        PENDING: |
+          The batch has just been created.
+        PROCESSING: |
+          The operations are being executed.
+    enum:
+    - PENDING
+    - PROCESSING
+    - COMPLETE
+    - ERROR
+  endTime:
+    $ref: date-time.yaml
+  estimatedEndTime:
+    $ref: date-time.yaml
+  startTime:
+    $ref: date-time.yaml
+  statusDetails:
+    type: object
+    description: |
+      Detailed information about the status of each command in the batch.
+    required:
+    - commands
+    properties:
+      commands:
+        type: array
+        description: |
+          The list of commands in the batch, along with their individual status and results.
+        items:
+          type: object
+          required:
+          - commandName
+          - commandStatus
+          properties:
+            commandName:
+              type: string
+              description: |
+                A unique name for the command within the batch. You can reference the command's result in subsequent commands to chain operations together.
+            commandStatus:
+              type: string
+              description: |
+                The current status of the command in the batch operation. The status progresses through several stages as the command is processed.
+
+                <details>
+                <summary>
+                Show details on supported values
+                </summary>
+                <ul>
+                <li><code>PENDING</code>. The batch has just been created.</li>
+                <li><code>PROCESSING</code>. The operations are being executed.</li>
+                <li><code>COMPLETE</code>. All operations executed successfully.</li>
+                <li><code>ERROR</code>. One or more operations failed during processing. The batch rolls back all changes made by previous commands.</li>
+                <li><code>CANCELLED</code>. The command was not executed because a previous command in the batch failed.</li>
+                </ul>
+                </details>
+              x-akamai:
+                enum-descriptions:
+                  CANCELLED: |
+                    The command was not executed because a previous command in the batch failed.
+                  COMPLETE: |
+                    All operations executed successfully.
+                  ERROR: |
+                    One or more operations failed during processing. The batch rolls back all changes made by previous commands.
+                  PENDING: |
+                    The batch has just been created.
+                  PROCESSING: |
+                    The operations are being executed.
+              enum:
+              - PENDING
+              - PROCESSING
+              - COMPLETE
+              - ERROR
+              - CANCELLED
+            error:
+              type: object
+              description: |
+                If a command failed, this field contains details about the processing error that occurred.
+            result:
+              type: object
+              description: |
+                Once the batch completes, this field specifies the result of the command execution, including any response data.
+  statusId:
+    type: string
+    description: |
+      A unique identifier to track the status of the batch and get results once processing is complete.

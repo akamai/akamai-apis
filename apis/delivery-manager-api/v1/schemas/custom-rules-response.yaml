@@ -1,0 +1,29 @@
+type: object
+x-akamai:
+  file-path: schemas/custom-rules-response.yaml
+required:
+- ruleSetName
+properties:
+  tags:
+    $ref: tags.yaml
+  description:
+    type: string
+    allOf:
+    - $ref: description.yaml
+  additionalGroupIds:
+    $ref: additional-group-ids.yaml
+  displayName:
+    type: string
+    allOf:
+    - $ref: display-name.yaml
+  latestVersion:
+    type: integer
+    description: |
+      Specifies the most recent version created in the custom rule set. This version may not be active on any network, and you can still edit it. Once you activate a version, you need to create a new one to edit its settings.
+    minimum: 1
+  ruleSetName:
+    type: string
+    description: |
+      Name of your custom rule set, unique within an environment and workspace. You can't modify it after you initially create it with a [POST](https://techdocs.akamai.com/delivery-manager/reference/post-create-custom-rules) request.
+    allOf:
+    - $ref: identifier-name-pattern.yaml

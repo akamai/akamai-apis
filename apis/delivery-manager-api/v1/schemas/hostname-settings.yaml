@@ -1,0 +1,86 @@
+type: object
+description: |
+  Specifies shared settings for service hostnames within a set, including certificates, edge hostname assignments, and TLS, for reuse across environments.
+x-akamai:
+  file-path: schemas/hostname-settings.yaml
+properties:
+  certificate:
+    $ref: '#/definitions/certificate'
+  edgeHostname:
+    type: object
+    description: |
+      Specifies an edge server hostname configuration. Edge hostnames provide the DNS-based mechanism that maps each user request from your service hostname to the optimal edge server.
+    properties:
+      domain:
+        type: string
+        description: |
+          An edge hostname's domain consists of a prefix, usually your service hostname, and an Akamai-specific suffix related to a security level for client-to-edge traffic. For Standard TLS, use the `.edgesuite.net` suffix. For Enhanced TLS, use the `.edgekey.net` suffix. The final DNS CNAME combines the two, for example `www.example.com.edgesuite.net`. While the prefix can be any unique string not reserved in the system, use your service hostname as best practice.
+        maxLength: 255
+        allOf:
+        - $ref: edge-hostname-pattern.yaml
+      ipVersionBehavior:
+        type: string
+        description: |
+          Specifies the version of the IP protocol to use for the edge hostname: `IPV4` for version 4 only, or `IPV6_IPV4_DUALSTACK` for both versions 4 and 6.
+        enum:
+        - IPV4
+        - IPV6_IPV4_DUALSTACK
+      useCases:
+        type: array
+        description: |
+          Available use cases for edge hostnames assigned to the product. The preset use case scenarios help optimally map different types of traffic across the edge network.
+        items:
+          type: object
+          description: |
+            Available use cases for edge hostnames assigned to the product.
+          properties:
+            type:
+              type: string
+              description: |
+                Identifies the Akamai network over which traffic deploys. The only currently supported value is the `GLOBAL` network.
+              enum:
+              - GLOBAL
+            option:
+              type: string
+              description: |
+                A set of available options, depending on the specified use case.
+              enum:
+              - BACKGROUND
+            useCase:
+              type: string
+              description: |
+                Identifies each use case.
+  stagingOverride:
+    type: object
+    description: |
+      A collection of service hostname settings that you can override on the staging network.
+    properties:
+      certificate:
+        $ref: '#/definitions/certificate'
+      tlsSettings:
+        $ref: '#/definitions/tlsSettings'
+  tlsSettings:
+    $ref: '#/definitions/tlsSettings'
+definitions:
+  certificate:
+    type: object
+    description: |
+      Specifies a certificate type to secure the traffic to an edge service.
+    properties:
+      secureNetwork:
+        type: string
+        description: |
+          Specifies the level of HTTPS security applied in the edge certificate that secures traffic for your application or service.
+        enum:
+        - STANDARD_TLS
+        - ENHANCED_TLS
+        - SHARED_CERT
+      todo:
+        type: string
+  tlsSettings:
+    type: object
+    description: |
+      Specifies the TLS security type for the service hostnames.
+    properties:
+      todo:
+        type: string

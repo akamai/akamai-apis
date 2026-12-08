@@ -1,0 +1,351 @@
+type: array
+description: |
+  Lists service hostnames within a set that share the same edge hostname, TLS, and certificate settings.
+x-akamai:
+  file-path: schemas/hostnames-list.yaml
+minItems: 1
+items:
+  type: object
+  required:
+  - hostname
+  properties:
+    certificateConfiguration:
+      $ref: certificate-configuration.yaml
+    defaultCertStatus:
+      type: object
+      description: |
+        __Read-only__ The status of the Default DV certificate provisioned for the service hostname, including deployment status and any pending validation details.
+      readOnly: true
+      properties:
+        authorization:
+          type: object
+          description: |
+            __Read-only__ Details domain validation methods available for your certificate.
+          readOnly: true
+          properties:
+            dns01:
+              type: object
+              description: |
+                __Read-only__ The DNS-01 challenge details used for certificate authorization. In this method, Akamai provides a token that you use to set up a TXT record in your main DNS zone at `acme-challenge.<service_hostname>`. This method supports wildcard hostnames.
+              readOnly: true
+              properties:
+                value:
+                  type: string
+                  description: |
+                    __Read-only__ The token you need to copy to the DNS TXT record.
+                  readOnly: true
+                result:
+                  type: object
+                  description: |
+                    __Read-only__ Provides details on the validation challenge generation.
+                  readOnly: true
+                  properties:
+                    message:
+                      type: string
+                      description: |
+                        __Read-only__ A message that describes the generated challenge.
+                      readOnly: true
+                    src:
+                      type: string
+                      description: |
+                        __Read-only__ The system that sent the result details. This field is treated as an opaque source identifier and may contain any value.
+                      readOnly: true
+                    timestamp:
+                      type: string
+                      description: |
+                        __Read-only__ The time when the result generated.
+                      readOnly: true
+            http01:
+              type: object
+              description: |
+                __Read-only__ The HTTP-01 challenge details used for certificate authorization. You create a file containing a token and save it on your origin server at the provided URL. This method doesn't support wildcard hostnames.
+              readOnly: true
+              properties:
+                url:
+                  type: string
+                  description: |
+                    __Read-only__ The location on your origin server where you save the file containing the token, for example `/.well-known/acme-challenge/<TOKEN>`.
+                  readOnly: true
+                body:
+                  type: string
+                  description: |
+                    __Read-only__ The unique body content you need to copy to the file on your origin server.
+                  readOnly: true
+                result:
+                  type: object
+                  description: |
+                    __Read-only__ Provides details on the validation challenge generation.
+                  readOnly: true
+                  properties:
+                    message:
+                      type: string
+                      description: |
+                        __Read-only__ A descriptive message on the challenge generation result.
+                      readOnly: true
+                    src:
+                      type: string
+                      description: |
+                        __Read-only__ The system that sent the result details. This field is treated as an opaque source identifier and may contain any value.
+                      readOnly: true
+                    timestamp:
+                      type: string
+                      description: |
+                        __Read-only__ The time the result generated.
+                      readOnly: true
+            status:
+              type: string
+              description: |
+                The status of the validation that proves you control the domains listed in the certificate request. `NOT_AVAILABLE` indicates you need to activate your service hostname set first. `AWAITING_CHALLENGES` indicates the authorization data has been requested in the ACME server. `ATTEMPTING_VALIDATION` indicates the validation is in progress. `PAUSED_AWAITING_PROCEED` indicates you need to fix the issues that paused the certificate validation process and manually [resume](https://techdocs.akamai.com/delivery-manager/reference/post-domain-validation-proceed) it. `VALIDATED` indicates the certificate validation succeeded.
+              enum:
+              - NOT_AVAILABLE
+              - AWAITING_CHALLENGES
+              - ATTEMPTING_VALIDATION
+              - PAUSED_AWAITING_PROCEED
+              - VALIDATED
+            validUntil:
+              type: string
+              description: |
+                __Read-only__ When the domain validation challenge expires.
+              readOnly: true
+              format: date-time
+        certExpirationDate:
+          type: string
+          description: |
+            __Read-only__ When the default certificate expires. This appears only when the certificate status is `DEPLOYED`.
+          readOnly: true
+          format: date-time
+        estimatedRenewalStart:
+          type: string
+          description: |
+            __Read-only__ The estimated start date for the certificate renewal process (ISO-8601). This appears when the certificate is approaching its expiry and renewal has been initiated.
+          readOnly: true
+          format: date-time
+        productionStatus:
+          type: string
+          description: |
+            __Read-only__ Certificate deployment status on the production network. Either `PENDING` if the certificate is being issued, `DEPLOYED` once it's active on the production network, or `UNKNOWN` if the status can't be determined.
+          readOnly: true
+          enum:
+          - DEPLOYING
+          - PENDING
+          - NEEDS_ACTIVATION
+          - DEPLOYED
+          - STALLED
+          - PROHIBITED_DOMAIN_FAILURE
+          - CAA_MISMATCH_RETRYING
+          - CAA_MISMATCH_FAILURE
+          - EXPIRING_SOON_NEEDS_VALIDATION
+          - EXPIRED_NEEDS_VALIDATION
+          - CNAME_MISSING_FAILURE
+          - UNKNOWN_FAILURE
+          - UNKNOWN
+        stagingStatus:
+          type: string
+          description: |
+            __Read-only__ Certificate deployment status on the staging network. Either `PENDING` if the certificate is being issued, `DEPLOYED` once it's active on the staging network, or `UNKNOWN` if the status can't be determined.
+          readOnly: true
+          enum:
+          - DEPLOYING
+          - PENDING
+          - NEEDS_ACTIVATION
+          - DEPLOYED
+          - STALLED
+          - PROHIBITED_DOMAIN_FAILURE
+          - CAA_MISMATCH_RETRYING
+          - CAA_MISMATCH_FAILURE
+          - EXPIRING_SOON_NEEDS_VALIDATION
+          - EXPIRED_NEEDS_VALIDATION
+          - CNAME_MISSING_FAILURE
+          - UNKNOWN_FAILURE
+          - UNKNOWN
+        validationCname:
+          type: object
+          description: |
+            __Read-only__ The CNAME record used to validate the certificate's domain.
+          readOnly: true
+          properties:
+            hostname:
+              type: string
+              description: |
+                __Read-only__ The hostname of the CNAME record used for certificate validation, for example `_acme-challenge.www.example.com`.
+              readOnly: true
+            target:
+              type: string
+              description: |
+                __Read-only__ The destination part of the CNAME record that validates the domain's ownership.
+              readOnly: true
+    domainOwnershipVerification:
+      type: object
+      description: |
+        __Read-only__ Details to verify a domain's ownership for the service hostname, including the challenge token and available validation methods.
+      readOnly: true
+      properties:
+        challengeTokenExpiryDate:
+          type: string
+          description: |
+            __Read-only__ When the domain validation challenge expires.
+          readOnly: true
+          format: date-time
+        status:
+          type: string
+          description: |
+            __Read-only__ The status of the domain ownership verification. When you submit the domain for validation, the initial status is `REQUEST_ACCEPTED`, then `PENDING` when the domain is waiting for the validation to start. `VALIDATED` means the domain ownership verification has successfully completed. `FAILED` indicates the process has failed. `TOKEN_EXPIRED` means the validation challenge token expired before the domain could be validated. `INVALIDATED` means a previously completed validation has been invalidated and the domain requires re-validation. `SKIPPED` indicates the verification was omitted for this domain. `UNKNOWN` indicates the verification returned an unrecognized status.
+          readOnly: true
+          enum:
+          - REQUEST_ACCEPTED
+          - PENDING
+          - VALIDATED
+          - FAILED
+          - TOKEN_EXPIRED
+          - INVALIDATED
+          - SKIPPED
+          - UNKNOWN
+        validationCname:
+          type: object
+          description: |
+            __Read-only__ The CNAME record you copy to your DNS to prove you own the domain.
+          readOnly: true
+          properties:
+            hostname:
+              type: string
+              description: |
+                __Read-only__ The hostname part of the CNAME record that validates the domain ownership, for example `_acme-challenge.sub.example.com`.
+              readOnly: true
+            target:
+              type: string
+              description: |
+                __Read-only__ The destination part of the CNAME record that validates the domain ownership.
+              readOnly: true
+        validationHttp:
+          type: object
+          description: |
+            __Read-only__ In the HTTP validation method, you create a file containing a token and save it on your HTTP server at the provided URL. Alternatively, you can use a redirect URL with the token.
+          readOnly: true
+          properties:
+            fileContentMethod:
+              type: object
+              description: |
+                __Read-only__ Verifies domain ownership by serving a file with a challenge body at a well-known URL.
+              readOnly: true
+              properties:
+                url:
+                  type: string
+                  description: |
+                    __Read-only__ The URL where you should place the file containing the challenge token.
+                  readOnly: true
+                body:
+                  type: string
+                  description: |
+                    __Read-only__ The unique body content you need to place at the specified URL.
+                  readOnly: true
+            redirectMethod:
+              type: object
+              description: |
+                __Read-only__ Verifies domain ownership by redirecting a well-known URL to an Akamai validation endpoint.
+              readOnly: true
+              properties:
+                httpRedirectFrom:
+                  type: string
+                  description: |
+                    __Read-only__ The location on your HTTP server where you set up the redirect.
+                  readOnly: true
+                httpRedirectTo:
+                  type: string
+                  description: |
+                    __Read-only__ The redirect URL with the token that you place on your HTTP server.
+                  readOnly: true
+        validationTxt:
+          type: object
+          description: |
+            __Read-only__ Verifies domain ownership by adding a specific TXT record to your DNS configuration.
+          readOnly: true
+          properties:
+            challengeToken:
+              type: string
+              description: |
+                __Read-only__ A token you need to copy to the DNS TXT record that validates the domain's ownership.
+              readOnly: true
+            hostname:
+              type: string
+              description: |
+                __Read-only__ The hostname where you should add the TXT record, for example `_akamai-host-challenge.sub.example.com`.
+              readOnly: true
+    edgeHostnameConfiguration:
+      $ref: edge-hostname-configuration.yaml
+    edgeHostnameStatus:
+      type: object
+      description: |
+        __Read-only__ The status of the edge hostname assigned to the service hostname. Returned only when `includeEhnStatus=true`. Computed from the edge hostname status and the activation state of this hostname set version.
+      readOnly: true
+      properties:
+        status:
+          type: string
+          description: |
+            __Read-only__ The edge hostname status. `NOT_PRESENT` means the edge hostname doesn't exist or isn't available. `NEEDS_ACTIVATION` means the edge hostname was created paused and this hostname set version hasn't been activated yet. `PENDING` means the edge hostname creation is in progress. `STALLED` means this hostname set version was activated but the edge hostname creation didn't complete within the expected time. `LIVE` means the edge hostname exists and is serving traffic. `UNKNOWN` means the status can't be determined right now.
+          readOnly: true
+          enum:
+          - NOT_PRESENT
+          - NEEDS_ACTIVATION
+          - PENDING
+          - STALLED
+          - LIVE
+          - UNKNOWN
+    hostname:
+      type: string
+      description: |
+        A service hostname is a fully qualified domain name (FQDN) that resolves requests from a client to the Akamai edge server and identifies traffic rules.
+      maxLength: 255
+      allOf:
+      - $ref: service-hostname-pattern.yaml
+    hostnameDnsStatus:
+      type: object
+      description: |
+        __Read-only__ The live DNS status of the service hostname, showing whether its DNS record directs requests to the Akamai network. This appears only when you set `includeHostnameDnsStatus` to `true`, and only for service hostnames that have an edge hostname.
+      readOnly: true
+      properties:
+        checkedAt:
+          type: string
+          description: |
+            __Read-only__ When the DNS lookup was made. This doesn't appear when no lookup was made or completed.
+          readOnly: true
+          format: date-time
+        intendedNetwork:
+          type: string
+          description: |
+            __Read-only__ The network that the edge hostname set for this service hostname belongs to.
+          readOnly: true
+          enum:
+          - ENHANCED_TLS
+          - STANDARD_TLS
+        resolvedEdgeHostname:
+          type: string
+          description: |
+            __Read-only__ The edge hostname the DNS record points to. This appears only when the DNS record points to Akamai.
+          readOnly: true
+        resolvedNetwork:
+          type: string
+          description: |
+            __Read-only__ The network that the DNS record points to. This appears only when the network can be determined.
+          readOnly: true
+          enum:
+          - ENHANCED_TLS
+          - STANDARD_TLS
+        status:
+          type: string
+          description: |
+            __Read-only__ The DNS status. `ON_AKAMAI` indicates the DNS record points to the edge hostname set for this service hostname. `ON_AKAMAI_DIFFERENT_EDGE_HOSTNAME` indicates the DNS record points to Akamai, but to a different edge hostname on the same network. `ON_WRONG_NETWORK` indicates the DNS record points to an edge hostname on a different network than the one you intend. `NOT_ON_AKAMAI` indicates the DNS record doesn't point to Akamai. `INDETERMINATE` indicates the status can't be determined, either because it's a wildcard hostname, or because the DNS lookup didn't finish in time. `LOOKUP_FAILED` indicates the DNS lookup timed out or failed.
+          readOnly: true
+          enum:
+          - ON_AKAMAI
+          - ON_AKAMAI_DIFFERENT_EDGE_HOSTNAME
+          - ON_WRONG_NETWORK
+          - NOT_ON_AKAMAI
+          - INDETERMINATE
+          - LOOKUP_FAILED
+    secureNetwork:
+      type: string
+      description: |
+        Specifies the protection level for your service hostnames. `ENHANCED_TLS` offers high-assurance security for PCI/FedRAMP compliance, supporting custom and older non-SNI clients. `STANDARD_TLS` provides secure, efficient delivery (ISO/SOX compliant) for general content using SNI. Enhanced TLS is mandatory for high-security sites, while Standard TLS suits general web traffic.
+      enum:
+      - ENHANCED_TLS
+      - STANDARD_TLS

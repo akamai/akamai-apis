@@ -1,0 +1,58 @@
+type: object
+description: |
+  Response containing production-active hostnames grouped by file ID.
+x-akamai:
+  file-path: schemas/prod-active-hostnames-post-response.yaml
+properties:
+  items:
+    type: array
+    description: |
+      List of file IDs with their production-active hostnames.
+    items:
+      type: object
+      required:
+      - fileId
+      - accountId
+      - contractId
+      - hostnames
+      properties:
+        accountId:
+          type: string
+          description: |
+            The account ID.
+        contractId:
+          type: string
+          description: |
+            The contract ID.
+        fileId:
+          type: integer
+          description: |
+            The ARL file ID.
+        groupId:
+          type: integer
+          description: |
+            The group ID.
+        hostnames:
+          type: array
+          description: |
+            List of hostnames active on the production network.
+          items:
+            type: object
+            required:
+            - name
+            properties:
+              name:
+                type: string
+                description: |
+                  The hostname (cnameFrom).
+                maxLength: 255
+                allOf:
+                - $ref: service-hostname-pattern.yaml
+              edgeHostname:
+                type: string
+                description: |
+                  The edge hostname the hostname is CNAMEd to (cnameTo). May be null if no CNAME target is configured.
+                maxLength: 255
+                allOf:
+                - $ref: edge-hostname-pattern.yaml
+$schema: http://json-schema.org/draft-04/schema#

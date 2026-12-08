@@ -1,0 +1,42 @@
+x-akamai:
+  file-path: paths/environment-version-generated-rule-tree-internal.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/{version}/generated-rule-tree/internal-format
+x-akamai-descriptor-tools:
+  displayName: getEnvironmentVersionInternalRuleTree
+  group: Environment Version Rule Tree
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-environment-version-internal-rule-tree
+  summary: API to get expanded rule tree of a specific environment version in internal format.
+  tags:
+  - Environment versions
+  description: |
+    This operation retrieves the full, expanded rule tree in internal format for a specific environment version.
+  responses:
+    200:
+      description: |
+        Success. The response contains the expanded rule tree in internal format and associated versioning metadata.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-internal-rule-tree-get-response.json
+          schema:
+            $ref: ../schemas/environment-rule-tree-get-response.yaml
+    403:
+      description: |
+        When Unauthorized.
+    404:
+      description: |
+        No Data for specified workspace name, environment name and version.
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

@@ -1,0 +1,162 @@
+type: object
+x-akamai:
+  file-path: schemas/edge-hostname-get-response.yaml
+required:
+- edgeHostname
+properties:
+  chinaCdn:
+    type: object
+    description: |
+      __Read-only__ Indicates whether the edge hostname can serve traffic in China. See [China Application and API Traffic Solutions](https://techdocs.akamai.com/china/docs/welcome) to learn more about content delivery in mainland China.
+    readOnly: true
+    properties:
+      chinaPartner:
+        type: string
+        description: |
+          The name of the China partner.
+      customChinaCdnMap:
+        type: string
+        description: |
+          The custom China CDN mapping domain assigned to the edge hostname. This field is required when you specify `chinaPartner` and configure the edge hostname for a China-based partner.
+      gtmDomain:
+        type: string
+        description: |
+          The Global Traffic Management (GTM) domain that serves traffic in China.
+      isChinaCdn:
+        type: boolean
+        description: |
+          Indicates whether the edge hostname can serve traffic in China.
+  comments:
+    type: string
+    description: |
+      __Read-only__ Any comments provided while creating the edge hostname.
+    readOnly: true
+    maxLength: 200
+  customMap:
+    type: string
+    description: |
+      __Read-only__ A map is a logical partition of edge server capacity that the global load balancer uses to distribute traffic demand. The edge hostname's product, IP version, and security type settings determine this value. A custom map appears in responses only when the assigned map differs from the product's default map.
+    readOnly: true
+  deliveryPolicy:
+    type: object
+    description: |
+      Specifies the delivery policy that controls the edge traffic for your application. Akamai Professional Services can set it on your behalf. For more information, see [Delivery Policy Manager](https://techdocs.akamai.com/delivery-policy-mgr/docs/welcome).
+    additionalProperties: false
+    required:
+    - policyType
+    - policyAttributes
+    properties:
+      policyAttributes:
+        type: array
+        description: |
+          Specifies the delivery policy details.
+        items:
+          type: object
+          required:
+          - code
+          properties:
+            name:
+              type: string
+              description: |
+                The name of the policy attribute. This specifies geographical regions you want to keep your edge traffic within. The currently available regions are `European Union, Switzerland and Great Britain`, `India`, and `USA`.
+              enum:
+              - European Union, Switzerland and Great Britain
+              - India
+              - USA
+            attributeType:
+              type: string
+              description: |
+                The type of policy attribute. For edge hostnames, the only supported value is `GEO`, which keeps your edge traffic within a specified geographical region.
+              enum:
+              - GEO
+            code:
+              type: string
+              description: |
+                The code of the geographical region you want to keep your edge traffic within. The currently available regions are `EU_CH_GB`, `IN` and `US`.
+              enum:
+              - EU_CH_GB
+              - IN
+              - US
+      policyType:
+        type: string
+        description: |
+          Specifies the type of delivery policy assigned to your edge hostname. Currently, the only supported value is `GEO_OPT_IN`, which keeps your edge traffic within a specified geographical region.
+  edgeHostname:
+    type: string
+    description: |
+      An edge hostname is a DNS-based CNAME target that directs end-user traffic to the optimal edge server rather than your origin. It consists of a prefix, usually your service hostname, and an Akamai-specific suffix related to a security level for client-to-edge traffic. For Standard TLS, use the `.edgesuite.net` suffix. For Enhanced TLS, use the `.edgekey.net` suffix. The final DNS CNAME combines the two, for example `www.example.com.edgesuite.net`. While the prefix can be any unique string not reserved in the system, use your service hostname as best practice.
+    maxLength: 255
+    allOf:
+    - $ref: edge-hostname-pattern.yaml
+  httpsServiceBinding:
+    type: string
+    description: |
+      The HTTPS service binding resource DNS record improves client performance and privacy by informing about alternative service endpoints. The record's Application-Layer Protocol Negotiation (ALPN) attribute informs clients of supported protocols in advance, reducing connection round trips. Possible values include `H3` for HTTP/3 (QUIC), `H2` for HTTP/2, or `H2_AND_H3` for both protocols. For more information, see the [RFC 9461](https://datatracker.ietf.org/doc/html/rfc9461) specification.
+    enum:
+    - H2
+    - H3
+    - H2_AND_H3
+  ipVersionBehavior:
+    type: string
+    description: |
+      Indicates the IP protocols configured on the edge hostname. `IPV6_IPV4_DUALSTACK` supports IPv4 and IPv6, and `IPV4` supports IPv4 only. New edge hostnames use dual stack by default.
+    default: IPV6_IPV4_DUALSTACK
+    enum:
+    - IPV4
+    - IPV6
+    - IPV6_IPV4_DUALSTACK
+  isEdgeIPBindingEnabled:
+    type: boolean
+    description: |
+      Indicates whether [Edge IP Binding](https://techdocs.akamai.com/edge-ip-binding/docs/welcome-edge-ip-binding) is enabled. Edge IP Binding helps deliver scalable traffic from fixed IP addresses.
+  productId:
+    type: string
+    description: |
+      The product you created the edge hostname for.
+  slot:
+    type: integer
+    description: |
+      __Read-only__ Specifies the slot number for the edge hostname.
+    readOnly: true
+  status:
+    type: string
+    description: |
+      __Read-only__ Current status of the edge hostname deployment. `STAGED` and `CREATING` indicate any newly defined hostname whose DNS mapping hasn't yet been distributed across the entire Akamai network. `READY` indicates the edge hostname is active. `UPDATING` indicates the edge hostname updates are being processed. `DELETING` indicates the edge hostname is being deleted. `FAILED` indicates the edge hostname creation or update has failed. `DISCARDED` indicates the edge hostname has been deleted and removed from the system.
+    readOnly: true
+    enum:
+    - STAGED
+    - CREATING
+    - READY
+    - UPDATING
+    - DELETING
+    - FAILED
+    - DISCARDED
+  ttl:
+    type: integer
+    description: |
+      The time-to-live (TTL), in seconds, to keep an edge hostname assigned to a map or target. This determines how long it takes for changes to the edge hostname to propagate. If omitted, the map's default TTL is used.
+  useCases:
+    type: array
+    description: |
+      A list of optional configurations that help to optimally map traffic across the Akamai edge network based on your product usage. Each entry overrides the product's default mapping logic to optimize traffic delivery for your specific scenario.
+    items:
+      type: object
+      required:
+      - useCase
+      - option
+      properties:
+        type:
+          type: string
+          description: |
+            Identifies the Akamai network the use case affects. The only value currently available is the `GLOBAL` network.
+          enum:
+          - GLOBAL
+        option:
+          type: string
+          description: |
+            Specifies the use case settings that clarify the traffic category and determine the final mapping solution.
+        useCase:
+          type: string
+          description: |
+            A unique identifier for each use case.
+$schema: http://json-schema.org/draft-04/schema#

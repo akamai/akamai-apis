@@ -1,0 +1,40 @@
+type: object
+x-akamai:
+  file-path: schemas/edge-hostname-generate-request.yaml
+required:
+- hostname
+- secureNetwork
+- productId
+properties:
+  hostname:
+    type: string
+    description: |
+      The service hostname for which you want to generate an edge hostname, such as `www.example.com`. The edge hostname's final DNS CNAME combines the service hostname and an Akamai-specific suffix, for example, `www.example.com.edgesuite.net`.
+  httpsServiceBinding:
+    type: string
+    description: |
+      Optional HTTPS service binding configuration for the generated edge hostname. Possible values include `H2`, `H3`, or `H2_AND_H3`.
+    enum:
+    - H2
+    - H3
+    - H2_AND_H3
+  ipVersionBehavior:
+    type: string
+    description: |
+      Specifies the IP protocols supported by the edge hostname. The recommended value, `IPV6_IPV4_DUALSTACK`, supports IPv4 and IPv6 and is used if you omit this member. `IPV4` supports IPv4 only.
+    default: IPV6_IPV4_DUALSTACK
+    enum:
+    - IPV4
+    - IPV6_IPV4_DUALSTACK
+  productId:
+    type: string
+    description: |
+      The product you created the edge hostname for.
+  secureNetwork:
+    type: string
+    description: |
+      Specifies the protection level for your service hostnames. `ENHANCED_TLS` offers high-assurance security for PCI/FedRAMP compliance, supporting custom and older non-SNI clients. `STANDARD_TLS` provides secure, efficient delivery (ISO/SOX compliant) for general content using SNI. Enhanced TLS is mandatory for high-security sites, while Standard TLS suits general web traffic.
+    enum:
+    - STANDARD_TLS
+    - ENHANCED_TLS
+$schema: http://json-schema.org/draft-04/schema#

@@ -1,0 +1,55 @@
+x-akamai:
+  file-path: paths/origins.yaml
+  path-for-file: /origins
+x-akamai-descriptor-tools:
+  displayName: origins
+  group: Origins
+post:
+  operationId: post-create-origin
+  summary: Create an origin
+  tags:
+  - Origins
+  description: |
+    This operation defines a new origin for your configuration. An origin is the back-end server or storage location that hosts the authoritative content for your application or service. Edge servers cache this content and deliver it to your users, only reaching back to the origin for updates or uncached content, significantly reducing load and improving speed. You define origins as a combination of basic network settings like DNS name, hostname or IP, and port, and use environment rule sets to specify advanced settings, such as connection timeouts.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/origin-create-request.json
+        schema:
+          $ref: ../schemas/origin-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new origin, which you can GET at the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-create-response.json
+          schema:
+            $ref: ../schemas/origin-create-response.yaml
+  x-dm-auth:
+    mode: MANUAL
+get:
+  operationId: get-origins
+  summary: List origins
+  tags:
+  - Origins
+  description: |
+    List origins for a current account. An origin is the back-end server or storage location that hosts the authoritative content for your application or service. Edge servers cache this content and deliver it to your users, only reaching back to the origin for updates or uncached content, significantly reducing load and improving speed. You define origins as a combination of basic network settings like DNS name, hostname or IP, and port, and use envoronment rule sets to specify advanced settings, such as connection timeouts.
+  responses:
+    200:
+      description: |
+        The response lists available origins.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origins-get-response.json
+          schema:
+            $ref: ../schemas/origins-get-response.yaml
+  x-dm-auth:
+    mode: MANUAL

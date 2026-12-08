@@ -1,0 +1,44 @@
+type: object
+x-akamai:
+  file-path: schemas/environment-clone-response.yaml
+required:
+- environmentName
+- profile
+properties:
+  additionalGroupIds:
+    $ref: additional-group-ids.yaml
+  displayName:
+    type: string
+    description: |
+      Name of the environment visible in the Control Center application. You can change this value without affecting the `environmentName`.
+  environmentName:
+    type: string
+    description: |
+      Name of the environment that uniquely identifies it within a workspace.
+    allOf:
+    - $ref: identifier-name-pattern.yaml
+  links:
+    type: array
+    description: |
+      Lists resources related to the clone operation, such as the cloned environment or a new environment version.
+    items:
+      type: object
+      required:
+      - rel
+      - href
+      properties:
+        href:
+          type: string
+          description: |
+            URL of the linked resource, which you can use to get the details of the cloned environment or its version.
+          format: uri
+        rel:
+          type: string
+          description: |
+            Indicates if the linked resource is a `new-environment` or `new-environment-version` created by the clone operation.
+          enum:
+          - new-environment
+          - new-environment-version
+  profile:
+    $ref: profile.yaml
+$schema: http://json-schema.org/draft-04/schema#

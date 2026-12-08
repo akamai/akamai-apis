@@ -1,0 +1,26 @@
+type: object
+x-akamai:
+  file-path: schemas/origins-get-response.yaml
+required:
+- origins
+properties:
+  links:
+    $ref: pagination-links.yaml
+  origins:
+    type: array
+    description: |
+      Origins specify where the authoritative version of your application or service is available. You define origins as a combination of basic network settings like DNS name, hostname or IP, and port, and use environment rule sets to specify advanced settings, such as connection timeouts.
+    items:
+      type: object
+      required:
+      - originName
+      properties:
+        originName:
+          type: string
+          description: |
+            __Write-once__ A name for the origin, unique within an account, starting with a lowercase letter and containing only dash-delimited lowercase alphanumeric characters.
+          x-akamai:
+            write-once: true
+          allOf:
+          - $ref: identifier-name-pattern.yaml
+$schema: http://json-schema.org/draft-04/schema#

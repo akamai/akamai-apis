@@ -1,0 +1,52 @@
+x-akamai:
+  file-path: paths/hostname-sets-batch-patch.yaml
+  path-for-file: /workspaces/{workspaceName}/hostname-sets-batch-patch
+x-akamai-descriptor-tools:
+  displayName: hostnameSetsBatchPatch
+  group: Hostname Sets Batch Patch
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-hostname-sets-batch-patch
+  summary: Patch hostname sets with a development environment
+  tags:
+  - Service hostnames
+  description: |
+    This operation routes one or more hostname sets to a development environment by unioning the values in `patches` into `targetDevTestEnvironments`. Only versions that route to `matchTargetEnvironment` are considered: through `targetEnvironment` when it's a `PRODUCTION` or `TESTING` environment, or through `targetDevTestEnvironments` when it's a `DEVELOPMENT` environment. The active version is the one active on `AKAMAI_STAGING` for a `PRODUCTION` or `TESTING` environment, or the one active on `AKAMAI_DEVELOPMENT` for the `DEVELOPMENT` environment itself. For each listed hostname set:
+
+    - If the active version matches, a new **locked** version is created from it with the added routes (an identical existing locked version is reused). Child command: `<name>-hs-<hostnameSetName>-active`.
+    - If the latest version is a different version from the active version and matches:
+      - an **editable** latest version is updated in place. Child command: `<name>-hs-<hostnameSetName>-latest-draft`.
+      - a **locked** latest version is copied into a new locked version with the added routes. Child command: `<name>-hs-<hostnameSetName>-latest-locked`.
+    - If none of the above applies, the whole request fails with a 404 and nothing is changed.
+
+    This operation always runs as a batch: the response shows the batch ID, which you can poll at the URL in the `Location` header to track progress and retrieve each hostname set version's results once the batch completes.
+
+    When the batch needs to create a draft, the affected hostname set's configurable `versions_per_object` limit applies, with a default of 400 existing versions. A quota failure is reported in the batch result. The limit check is best effort under concurrent requests.
+  parameters:
+  - $ref: ../parameters/match-target-environment-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/hostname-sets-batch-patch-request.json
+        schema:
+          $ref: ../schemas/hostname-sets-batch-patch-request.yaml
+  responses:
+    202:
+      description: |
+        The response shows that the patch batch job initiated. To check its status or view the results once it completes, GET the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/batch-create-response.json
+          schema:
+            $ref: ../schemas/batch-create-response.yaml
+    404:
+      $ref: ../errors/404.yaml
+  x-dm-auth:
+    mode: MANUAL

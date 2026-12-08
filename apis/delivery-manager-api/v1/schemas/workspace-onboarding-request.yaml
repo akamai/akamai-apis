@@ -1,0 +1,38 @@
+type: object
+x-akamai:
+  file-path: schemas/workspace-onboarding-request.yaml
+required:
+- workspaceName
+- contractId
+- productId
+- defaultGroupId
+- environmentName
+properties:
+  contractId:
+    type: string
+    description: |
+      __Write-once__ Unique identifier for the contract, linking to billing or licensing agreements.
+    x-akamai:
+      write-once: true
+  defaultGroupId:
+    $ref: group-id.yaml
+  environmentName:
+    $ref: environment-name.yaml
+  hostnameSetName:
+    $ref: hostname-set-name.yaml
+  originHostname:
+    type: string
+    description: |
+      Specifies the address edge servers use to pull your content from your backend servers.
+  productId:
+    $ref: product-id.yaml
+  serviceHostnames:
+    type: array
+    description: |
+      Lists service hostnames within a set that share the same edge hostname, TLS, and certificate settings. A service hostname is a fully qualified domain name (FQDN) that resolves requests from a client to the Akamai edge server and identifies traffic rules.
+    items:
+      type: string
+      pattern: ^[a-zA-Z0-9][a-zA-Z0-9.-]+$
+  workspaceName:
+    $ref: workspace-name.yaml
+$schema: http://json-schema.org/draft-04/schema#

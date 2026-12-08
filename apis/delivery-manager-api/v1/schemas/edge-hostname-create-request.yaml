@@ -1,0 +1,35 @@
+type: object
+x-akamai:
+  file-path: schemas/edge-hostname-create-request.yaml
+required:
+- edgeHostname
+- productId
+properties:
+  edgeHostname:
+    type: string
+    description: |
+      An edge hostname is a DNS-based CNAME target that directs end-user traffic to the optimal edge server rather than your origin. It consists of a prefix, usually your service hostname, and an Akamai-specific suffix related to a security level for client-to-edge traffic. For Standard TLS, use the `.edgesuite.net` suffix. For Enhanced TLS, use the `.edgekey.net` suffix. The final DNS CNAME combines the two, for example `www.example.com.edgesuite.net`. While the prefix can be any unique string not reserved in the system, use your service hostname as best practice.
+    maxLength: 255
+    allOf:
+    - $ref: edge-hostname-pattern.yaml
+  httpsServiceBinding:
+    type: string
+    description: |
+      HTTPS service binding configuration for the edge hostname.
+    enum:
+    - H2
+    - H3
+    - H2_AND_H3
+  ipVersionBehavior:
+    type: string
+    description: |
+      Specifies the IP protocols supported by the edge hostname. The recommended value, `IPV6_IPV4_DUALSTACK`, supports IPv4 and IPv6 and is used if you omit this member. `IPV4` supports IPv4 only.
+    default: IPV6_IPV4_DUALSTACK
+    enum:
+    - IPV4
+    - IPV6_IPV4_DUALSTACK
+  productId:
+    type: string
+    description: |
+      The product you created the edge hostname for.
+$schema: http://json-schema.org/draft-04/schema#

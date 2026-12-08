@@ -1,0 +1,162 @@
+type: object
+x-akamai:
+  file-path: schemas/product-definition-get-response.yaml
+required:
+- productName
+- catalogVersion
+- behaviorDefinitions
+- criteriaDefinitions
+- validationRules
+- variableSupport
+- ruleFormats
+- latestRuleFormat
+properties:
+  behaviorDefinitions:
+    type: object
+    description: |
+      The available behaviors for your environment's rule sets, defined by the product and catalog version. Each behavior includes a name, description, defaults, and required options. Use this information to determine which behaviors to include in your rule sets and how to configure them.
+  catalogVersion:
+    type: string
+    description: |
+      The version of the catalog that determines the available behaviors, criteria, and settings for your environment's rule sets.
+  criteriaDefinitions:
+    type: object
+    description: |
+      The available criteria for your environment's rule sets, defined by the product and catalog version. Each match criteria includes a name, description, and required options. Use this information to determine which criteria to include in your rule sets and how to configure them.
+  defaultToIpv6:
+    type: boolean
+    description: |
+      Whether to use IP protocol version 6 by default for new service hostnames.
+  externalResourceDefinitions:
+    type: object
+    description: |
+      The available external resources for your environment's rule sets, defined by the product and catalog version.
+  latestRuleFormat:
+    type: string
+    description: |
+      The most recent version of the rule format that defines the available features, behaviors, and match criteria to configure rule sets.
+  newEnvironmentVersionTemplate:
+    type: object
+    description: |
+      The template to create a new environment version, including the available origins and default rule set to use as a starting point.
+    properties:
+      defaultRuleSet:
+        type: object
+        description: |
+          The default rule set to use as a starting point when creating a new environment version. The default rule set provides a pre-defined set of rules and configurations based on the product and catalog version, which you can override with custom rule sets to fit your specific needs.
+        properties:
+          defaultSettings:
+            type: array
+            description: |
+              The pre-defined settings based on your product.
+            items:
+              type: object
+              description: |
+                The details for a specific default setting, including the name and available options.
+              required:
+              - name
+              - options
+              properties:
+                name:
+                  type: string
+                  description: |
+                    The name of the default setting.
+                options:
+                  type: object
+                  description: |
+                    Individual settings with default values.
+      origins:
+        type: array
+        description: |
+          The available origins to use in a new environment version.
+        items:
+          type: object
+          description: |
+            The details for a specific origin, including the name and available options.
+          required:
+          - originName
+          - options
+          properties:
+            options:
+              type: object
+              description: |
+                The available options for the origin, which include supported protocols, authentication methods, and connection settings.
+            originName:
+              type: string
+              description: |
+                The name of the origin.
+              allOf:
+              - $ref: identifier-name-pattern.yaml
+  productName:
+    type: string
+    description: |
+      The name of the product. Products determine the default settings and supported behaviors to use within your environment's rule sets.
+  ruleFormats:
+    type: object
+    description: |
+      The available rule format versions for your environment's rule sets.
+    patternProperties:
+      '[0-9]{4}-[0-9]{2}-[0-9]{2}':
+        type: object
+        description: |
+          The details for a specific rule format version, including the supported behavior and criteria versions.
+        required:
+        - behaviorVersions
+        - criteriaVersions
+        - settingsCategories
+        properties:
+          behaviorVersions:
+            patternProperties:
+              ^[a-z][a-zA-Z0-9]+$:
+                type: string
+                description: |
+                  An internal version of a behavior supported in this rule format.
+                pattern: ^[0-9]+[.][0-9+]
+          criteriaVersions:
+            patternProperties:
+              ^[a-z][a-zA-Z0-9]+$:
+                type: string
+                description: |
+                  An internal version of a criteria supported in this rule format.
+                pattern: ^[0-9]+[.][0-9+]
+          settingsCategories:
+            type: array
+            description: |
+              The available settings categories with supported behaviors.
+            items:
+              type: object
+              description: |
+                The details for a specific settings category, including the supported behaviors.
+              required:
+              - categoryName
+              - behaviors
+              properties:
+                behaviors:
+                  type: array
+                  description: |
+                    The behaviors supported in this settings category.
+                  items:
+                    type: string
+                    description: |
+                      Supported behaviors.
+                categoryName:
+                  type: string
+                  description: |
+                    The name of the settings category.
+  secureIncluded:
+    type: boolean
+    description: |
+      Whether to include secure delivery features by default for new service hostnames.
+  sharedCertSslIncluded:
+    type: boolean
+    description: |
+      Whether to include shared certificate SSL by default for new service hostnames.
+  validationRules:
+    type: object
+    description: |
+      The validation details for your environment's rule sets, defined by the product and catalog version.
+  variableSupport:
+    type: object
+    description: |
+      Specifies details for system and user-defined variables available to your environment's rule sets.
+$schema: http://json-schema.org/draft-04/schema#

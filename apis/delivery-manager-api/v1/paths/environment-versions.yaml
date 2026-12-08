@@ -1,0 +1,84 @@
+x-akamai:
+  file-path: paths/environment-versions.yaml
+  path-to-file: /workspaces/{workspaceName}/environments/{environmentName}/versions
+x-akamai-descriptor-tools:
+  displayName: environmentVersions
+  group: Environment Versions
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+post:
+  operationId: post-create-environment-version
+  summary: Create an environment version
+  tags:
+  - Environment versions
+  description: |
+    This operation creates a new version of your environment. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version) a version until it's activated. Once you activate a version, you need to create a new one to edit its settings. An environment is a variant of an application or service in a given lifecycle stage, such as development, testing, or production. You create versions to experiment with rule settings and iterate without affecting other environments. Environment versions isolate different settings for your service until you explicitly promote them to production. Each environment version maintains its own change history of rule sets.
+
+    Each environment has a configurable `versions_per_object` limit, defaulting to 400 existing versions. If creating a new version would exceed the limit, the operation returns a 422 resource quota problem with `limitKey`, `limit`, and `current`. Reusing an existing version doesn't consume another slot. The limit check is best effort under concurrent requests.
+  parameters:
+  - $ref: ../parameters/reuse-versions-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/environment-version-create-request.json
+        schema:
+          $ref: ../schemas/environment-version-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new environment version, which you can GET at the URL in the `Location` header.
+
+        When available, the version quota headers report a best-effort snapshot for this environment after the operation. Remaining capacity is the configured limit minus the existing version count, clamped to zero; it isn't a reservation and can change concurrently. The headers may be omitted if the snapshot can't be calculated.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+        X-Limit-Versions-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Versions-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-version-create-response.json
+          schema:
+            $ref: ../schemas/environment-version-create-response.yaml
+    422:
+      $ref: ../errors/422.yaml
+  x-dm-auth:
+    mode: MANUAL
+  x-dm-ramd: true
+get:
+  operationId: get-environment-versions
+  summary: List environment versions
+  tags:
+  - Environment versions
+  description: |
+    This operation lists all versions of an environment. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version) a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings. An environment is a variant of an application or service in a given lifecycle stage, such as development, testing, or production. You create versions to experiment with rule settings and iterate without affecting other environments. Environment versions isolate different settings for your service until you explicitly promote them to production. Each environment version maintains its own change history of rule sets.
+  parameters:
+  - $ref: ../parameters/page-query.yaml
+  - $ref: ../parameters/page-size-query.yaml
+  responses:
+    200:
+      description: |
+        The response lists all versions of an environment.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-versions-get-response.json
+          schema:
+            $ref: ../schemas/environment-versions-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

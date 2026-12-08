@@ -1,0 +1,36 @@
+x-akamai:
+  file-path: paths/batch.yaml
+  path-for-file: /batch
+x-akamai-descriptor-tools:
+  displayName: batch
+  group: Batch
+post:
+  operationId: post-create-batch-operation
+  summary: Start a batch of operations
+  tags:
+  - Batch operations
+  description: |
+    This operation bundles other requests from this API into a single transaction and returns a combined response. You can use it to perform related operations efficiently, reducing network round trips.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/batch-create-request.json
+        schema:
+          $ref: ../schemas/batch-create-request.yaml
+  responses:
+    202:
+      description: |
+        The response shows that the batch job initiated. To check its status or view the results once it completes, GET the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/batch-create-response.json
+          schema:
+            $ref: ../schemas/batch-create-response.yaml
+  x-dm-auth:
+    mode: MANUAL

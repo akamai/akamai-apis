@@ -1,0 +1,45 @@
+x-akamai:
+  file-path: paths/domain-validation-regenerate.yaml
+  path-for-file: /workspaces/{workspaceName}/certificate/domain-validation/authorization/regenerate
+x-akamai-descriptor-tools:
+  displayName: domainValidationRegenerate
+  group: Certificate Validation Authorization
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-domain-validation-regenerate
+  summary: Regenerate certificate domain validation authorization
+  tags:
+  - Certificate validation
+  description: |
+    If you're using Default Domain Validation (DV) certificates with your [service hostnames](https://techdocs.akamai.com/delivery-manager/reference/get-hostname-set-version) and the current authorization token has expired or needs to be refreshed, run this operation to regenerate the HTTP-01 or DNS-01 challenge tokens for the specified service hostnames. For example, you should run this after a status of `PAUSED_AWAITING_PROCEED`.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/domain-validation-regenerate-request.json
+        schema:
+          $ref: ../schemas/domain-validation-regenerate-request.yaml
+  responses:
+    202:
+      description: |
+        If the regeneration request was successfully accepted, the response doesn't show any details. If Delivery Manager API can't regenerate the authorization for a service hostname, the response provides reasons why the request wasn't accepted.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/domain-validation-regenerate-response.json
+          schema:
+            $ref: ../schemas/domain-validation-regenerate-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

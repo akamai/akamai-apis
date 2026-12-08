@@ -1,0 +1,32 @@
+type: object
+x-akamai:
+  file-path: schemas/custom-ruleset-versions-get-response.yaml
+required:
+- versions
+properties:
+  links:
+    $ref: pagination-links.yaml
+  versions:
+    type: array
+    description: |
+      Lists all versions of a custom rule set, available within an `items` array. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-custom-rule-version) a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-custom-rule-version) a new one to edit its settings.
+    items:
+      type: object
+      description: |
+        Lists all versions of a custom rule set.
+      required:
+      - version
+      - isEditable
+      properties:
+        version:
+          $ref: version.yaml
+        editableEnvironmentVersion:
+          type: integer
+          description: |
+            Environment version that owns this editable custom rule set version. Present for editable versions.
+          minimum: 1
+        isEditable:
+          type: boolean
+          description: |
+            Indicates whether the custom rule set version is [editable](https://techdocs.akamai.com/delivery-manager/reference/put-update-custom-rule-version). Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-custom-rule-version) a new one to edit its settings.
+$schema: http://json-schema.org/draft-04/schema#
