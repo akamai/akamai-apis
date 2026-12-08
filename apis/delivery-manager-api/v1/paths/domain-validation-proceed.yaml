@@ -1,0 +1,45 @@
+x-akamai:
+  file-path: paths/domain-validation-proceed.yaml
+  path-for-file: /workspaces/{workspaceName}/certificate/domain-validation/proceed
+x-akamai-descriptor-tools:
+  displayName: domainValidationProceed
+  group: Certificate Validation
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-domain-validation-proceed
+  summary: Resume certificate domain validation
+  tags:
+  - Certificate validation
+  description: |
+    If you're using Default Domain Validation (DV) certificates, some service hostnames validated using DNS TXT or HTTP methods can return the `PAUSED_AWAITING_PROCEED` authorization status in the [GET response](https://techdocs.akamai.com/delivery-manager/reference/get-hostname-set-version). Run this operation to resume the validation process for these service hostnames.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/domain-validation-proceed-request.json
+        schema:
+          $ref: ../schemas/domain-validation-proceed-request.yaml
+  responses:
+    202:
+      description: |
+        If the validation successfully resumes, the response doesn't show any details. If Delivery Manager API can't resume the validation for a service hostname, the response provides reasons why the request wasn't accepted.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/domain-validation-proceed-response.json
+          schema:
+            $ref: ../schemas/domain-validation-proceed-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

@@ -1,0 +1,105 @@
+x-akamai:
+  file-path: paths/custom-ruleset-version.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/rule-sets/{ruleSetName}/versions/{version}
+x-akamai-descriptor-tools:
+  displayName: customRuleVersion
+  group: Custom Rule Version
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/rule-set-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-custom-rule-version
+  summary: Get a custom rule set version
+  tags:
+  - Rule set versions
+  description: |
+    This operation gets the specified version of a custom rule set. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-custom-rule-version) a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-custom-rule-version) a new one to edit its settings. Custom rules offer detailed control and conditional logic to process requests to your application or service, overriding default settings when specified. Use the environment version's `ruleSetOrder` array to manage how rule sets execute.
+  responses:
+    200:
+      description: |
+        The response shows the requested custom rule set version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/custom-ruleset-version-get-response.json
+          schema:
+            $ref: ../schemas/custom-ruleset-version-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: CUSTOM_RULESET
+    target:
+      environmentName: '{environmentName}'
+      ruleSetName: '{ruleSetName}'
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-update-custom-rule-version
+  summary: Update a custom rule set version
+  tags:
+  - Rule sets
+  description: |
+    This operation modifies your existing custom rule set version. You can edit rule settings, and add or remove rules within a set. You can modify a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-custom-rule-version) a new one to edit its settings. Custom rules offer detailed control and conditional logic to process requests to your application or service, overriding default settings when specified. Use the environment version's `ruleSetOrder` array to manage how rule sets execute.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/custom-ruleset-version-put-request.json
+        schema:
+          $ref: ../schemas/custom-ruleset-version-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated custom rule set version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/custom-ruleset-version-put-response.json
+          schema:
+            $ref: ../schemas/custom-ruleset-version-put-response.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: CUSTOM_RULESET
+    target:
+      environmentName: '{environmentName}'
+      ruleSetName: '{ruleSetName}'
+      workspaceName: '{workspaceName}'
+  x-dm-ramd: true
+delete:
+  operationId: delete-custom-rule-version
+  summary: Delete a custom rule set version
+  tags:
+  - Rule set versions
+  description: |
+    This operation deletes the specified draft version of a custom rule set. Only draft (unlocked) versions that aren't referenced by an environment version can be deleted. Once a version has been activated and locked, it can't be deleted. Use this operation to roll back or discard an unwanted draft version.
+  responses:
+    204:
+      description: |
+        The custom rule set version was successfully deleted.
+    404:
+      description: |
+        The specified custom rule set or version was not found.
+      content:
+        application/problem+json:
+          schema:
+            $ref: ../schemas/problem.yaml
+    409:
+      description: |
+        The version is locked or still referenced by an environment version and can't be deleted.
+      content:
+        application/problem+json:
+          schema:
+            $ref: ../schemas/problem.yaml
+  x-dm-auth:
+    mode: MANUAL

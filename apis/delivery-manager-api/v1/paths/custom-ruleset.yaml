@@ -1,0 +1,91 @@
+x-akamai:
+  file-path: paths/custom-ruleset.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/rule-sets/{ruleSetName}
+x-akamai-descriptor-tools:
+  displayName: customRule
+  group: Custom Rule
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/rule-set-name-path.yaml
+get:
+  operationId: get-custom-rule
+  summary: Get a custom rule set
+  tags:
+  - Rule sets
+  description: |
+    This operation gets details for a specified custom rule set. Custom rules offer detailed control and conditional logic to process requests to your application or service, overriding default settings when specified. Use the environment version's `ruleSetOrder` array to manage how rule sets execute.
+  responses:
+    200:
+      description: |
+        The response shows details of a requested custom rule set.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/custom-rules-get-response.json
+          schema:
+            $ref: ../schemas/custom-rules-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: CUSTOM_RULESET
+    target:
+      environmentName: '{environmentName}'
+      ruleSetName: '{ruleSetName}'
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-update-custom-rule
+  summary: Update a custom rule set
+  tags:
+  - Rule sets
+  description: |
+    This operation modifies group assignments for your existing custom rule set. Once you set the `ruleSetName` field when creating a rule set, you can't change it.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/custom-rules-put-request.json
+        schema:
+          $ref: ../schemas/custom-rules-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated custom rule.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/custom-rules-put-response.json
+          schema:
+            $ref: ../schemas/custom-rules-put-response.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: CUSTOM_RULESET
+    target:
+      environmentName: '{environmentName}'
+      ruleSetName: '{ruleSetName}'
+      workspaceName: '{workspaceName}'
+delete:
+  operationId: delete-custom-rule
+  summary: Delete a custom rule set
+  tags:
+  - Rule sets
+  description: |
+    This operation deletes a custom rule set and its versions. By default, you can only delete a rule set after removing any references to it from environment versions. Set `ignoreIfInUse` to `true` to return success without deleting when the rule set is still referenced.
+  parameters:
+  - $ref: ../parameters/ignore-if-in-use-query.yaml
+  responses:
+    204:
+      description: |
+        Successfully deleted the custom rule set, or ignored it because it's still referenced and `ignoreIfInUse` is `true`.
+  x-dm-auth:
+    mode: MANUAL

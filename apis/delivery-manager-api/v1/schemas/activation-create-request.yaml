@@ -1,0 +1,29 @@
+type: object
+description: |
+  Creates an activation or deactivation request. The `type` sets the scope of the operation and determines whether you include `environment.version` and `hostnameSets`. See `type` for the requirements that apply to each value. Requests that don't meet them return an error.
+x-akamai:
+  file-path: schemas/activation-create-request.yaml
+required:
+- type
+- network
+- environment
+properties:
+  type:
+    $ref: activation-type.yaml
+  environment:
+    $ref: environment-reference.yaml
+  hostnameSets:
+    $ref: hostname-set-reference-list.yaml
+  network:
+    $ref: akamai-network.yaml
+  note:
+    type: string
+    description: |
+      A descriptive log comment.
+  notifyEmails:
+    type: array
+    description: |
+      Email addresses to notify when the activation status changes.
+    items:
+      type: string
+$schema: http://json-schema.org/draft-04/schema#

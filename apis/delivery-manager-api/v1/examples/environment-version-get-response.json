@@ -1,0 +1,111 @@
+{
+  "displayName": "My rule version",
+  "description": "This rule version improves the default rule set",
+  "variableSetVersion": 5,
+  "variableOverrides": [
+    {
+      "variableName": "ORIGIN_HOST",
+      "variableValue": "origin-prod.example.com"
+    }
+  ],
+  "defaultRuleSet": {
+    "defaultSettingsEnabled": true,
+    "defaultSettings": [
+      {
+        "name": "setOriginTemplate",
+        "options": {
+          "originName": "example-origin"
+        }
+      },
+      {
+        "name": "cpCode",
+        "options": {
+          "value": {
+            "id": 12345
+          }
+        }
+      },
+      {
+        "name": "cachingTemplate",
+        "options": {
+          "cacheImagesTtl": "30d"
+        }
+      }
+    ],
+    "rules": [
+      {
+        "name": "Override caching",
+        "description": "Disables caching for dynamic objects",
+        "tags": [
+          "caching"
+        ],
+        "criteria": [
+          {
+            "name": "path",
+            "options": {
+              "values": [
+                "/dynamic"
+              ]
+            }
+          }
+        ],
+        "behaviors": [
+          {
+            "name": "caching",
+            "options": {
+              "behavior": "NO_STORE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "origins": [
+    {
+      "originName": "example-origin",
+      "options": {
+        "hostname": "www.example.com"
+      }
+    }
+  ],
+  "ruleSetOrder": [
+    {
+      "ruleSetName": "defaults",
+      "version": 4,
+      "enabled": false,
+      "namespace": "ACCOUNT_RULES"
+    },
+    {
+      "ruleSetName": "default-rule-set",
+      "enabled": true,
+      "namespace": "INLINE_RULES"
+    },
+    {
+      "ruleSetName": "image-caching",
+      "version": 5,
+      "enabled": false,
+      "namespace": "SYSTEM_RULES"
+    },
+    {
+      "ruleSetName": "common-rules",
+      "version": 16,
+      "enabled": false,
+      "namespace": "SHARED_RULES"
+    },
+    {
+      "ruleSetName": "team-a",
+      "version": 3,
+      "enabled": false,
+      "namespace": "CUSTOM_RULES"
+    },
+    {
+      "ruleSetName": "overrides",
+      "version": 2,
+      "enabled": false,
+      "namespace": "ACCOUNT_RULES"
+    }
+  ],
+  "version": 16,
+  "isEditable": false,
+  "ruleFormat": "2026-01-09"
+}

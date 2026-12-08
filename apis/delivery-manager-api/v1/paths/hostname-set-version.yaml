@@ -1,0 +1,90 @@
+x-akamai:
+  file-path: paths/hostname-set-version.yaml
+  path-for-file: /workspaces/{workspaceName}/hostname-sets/{hostnameSetName}/versions/{version}
+x-akamai-descriptor-tools:
+  displayName: hostnameSetVersion
+  group: Hostname Set Version
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/hostname-set-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-hostname-set-version
+  summary: Get a service hostname set version
+  tags:
+  - Service hostname versions
+  description: |
+    This operation gets details for the specified version of a service hostname set. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version) a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings.
+  parameters:
+  - $ref: ../parameters/include-cert-status-query.yaml
+  - $ref: ../parameters/include-dom-status-query.yaml
+  - $ref: ../parameters/validate-hostnames-query.yaml
+  - $ref: ../parameters/validate-ownership-now-query.yaml
+  - $ref: ../parameters/validate-ownership-method-query.yaml
+  - $ref: ../parameters/include-hostname-dns-status-query.yaml
+  - $ref: ../parameters/include-ehn-status-query.yaml
+  responses:
+    200:
+      description: |
+        The response shows the requested service hostname set version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-set-version-get-response.json
+          schema:
+            $ref: ../schemas/hostname-set-version-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: HOSTNAME_SET
+    target:
+      hostnameSetName: '{hostnameSetName}'
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-update-hostname-set-version
+  summary: Update a hostname set version
+  tags:
+  - Service hostname versions
+  description: |
+    This operation modifies the settings of your existing service hostname set version. You can add or remove hostnames within a set and edit shared settings and target environments to which requests for the service hostnames are routed.  You can modify a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  - $ref: ../parameters/include-cert-status-query.yaml
+  - $ref: ../parameters/include-dom-status-query.yaml
+  - $ref: ../parameters/validate-hostnames-query.yaml
+  - $ref: ../parameters/include-hostname-dns-status-query.yaml
+  - $ref: ../parameters/include-ehn-status-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/hostname-set-version-put-request.json
+        schema:
+          $ref: ../schemas/hostname-set-version-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated service hostname set version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-set-version-put-response.json
+          schema:
+            $ref: ../schemas/hostname-set-version-put-response.yaml
+    422:
+      $ref: ../errors/hostname-version-422.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: HOSTNAME_SET
+    target:
+      hostnameSetName: '{hostnameSetName}'
+      workspaceName: '{workspaceName}'
+  x-dm-ramd: true

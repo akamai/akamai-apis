@@ -1,0 +1,67 @@
+x-akamai:
+  file-path: paths/origin.yaml
+  path-for-file: /origins/{originName}
+x-akamai-descriptor-tools:
+  displayName: origin
+  group: Origin
+parameters:
+- $ref: ../parameters/origin-name-path.yaml
+get:
+  operationId: get-origin
+  summary: Get an origin
+  tags:
+  - Origins
+  description: |
+    This operation gets details for an origin. An origin is the back-end server or storage location that hosts the authoritative content for your application or service. Edge servers cache this content and deliver it to your users, only reaching back to the origin for updates or uncached content, significantly reducing load and improving speed. You define origins as a combination of basic network settings like DNS name, hostname or IP, and port, and use environment rule sets to specify advanced settings, such as connection timeouts.
+  responses:
+    200:
+      description: |
+        The response shows details of the requested origin.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-get-response.json
+          schema:
+            $ref: ../schemas/origin-get-response.yaml
+  x-dm-auth:
+    mode: MANUAL
+put:
+  operationId: put-update-origin
+  summary: Update an origin
+  tags:
+  - Origins
+  description: |
+    This operation modifies the settings of your existing origin. You can add or remove workspaces that use this origin as the content source, and change the origin's contract assgnment. Once you set the `originName` field when creating an origin, you can't change it.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/origin-put-request.json
+        schema:
+          $ref: ../schemas/origin-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated origin.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-put-response.json
+          schema:
+            $ref: ../schemas/origin-put-response.yaml
+  x-dm-auth:
+    mode: MANUAL
+delete:
+  operationId: delete-origin
+  summary: Delete an origin
+  tags:
+  - Origins
+  description: |
+    This operation deletes an origin, which you can only do after removing any references to it from workspaces, environments, and rule sets.
+  responses:
+    204:
+      description: |
+        Successfully deleted the origin.
+  x-dm-auth:
+    mode: MANUAL

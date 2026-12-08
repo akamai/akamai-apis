@@ -1,0 +1,22 @@
+type: object
+description: |
+  Environment-specific overrides of global, workspace-level variable templates. The system automatically injects the override value at compile or run-time based on the target environment, allowing the same rule set to adapt dynamically across development, testing, and production deployments.
+x-akamai:
+  file-path: schemas/variable-override-item.yaml
+additionalProperties: false
+required:
+- variableName
+- variableValue
+properties:
+  variableName:
+    type: string
+    description: |
+      The unique name of the variable to override, matching a variable name defined in the [workspace variable set](https://techdocs.akamai.com/delivery-manager/reference/get-workspace-variable-set-version).
+  variableValue:
+    description: |
+      The local override value applied to the specified variable within this environment version. The value shape must match the referenced variable's data type.
+    oneOf:
+    - type: string
+    - type: integer
+    - type: boolean
+    - type: object

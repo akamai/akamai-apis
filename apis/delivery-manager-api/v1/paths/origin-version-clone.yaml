@@ -1,0 +1,41 @@
+x-akamai:
+  file-path: paths/origin-version-clone.yaml
+  path-for-file: /origins/{originName}/versions/{version}/clone
+x-akamai-descriptor-tools:
+  displayName: originVersionClone
+  group: Origin Version Clone
+parameters:
+- $ref: ../parameters/origin-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+post:
+  operationId: post-origin-version-clone
+  summary: Clone an origin version
+  tags:
+  - Origin versions
+  description: |
+    This operation creates a new origin version by cloning the content from the specified existing version. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-origin-version) a version until it's activated as part of an environment activation. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-origin-version) a new one to edit its settings.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/origin-version-clone-request.json
+        schema:
+          $ref: ../schemas/origin-version-clone-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the cloned origin version, which you can GET at the URL in the `Location` header.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-version-clone-response.json
+          schema:
+            $ref: ../schemas/origin-version-clone-response.yaml
+  x-dm-auth:
+    mode: MANUAL

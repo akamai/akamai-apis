@@ -1,0 +1,32 @@
+type: object
+x-akamai:
+  file-path: schemas/environment-version-create-request.yaml
+required:
+- ruleSetOrder
+properties:
+  description:
+    type: string
+    description: |
+      An optional description for the environment version to help you identify its specific purpose.
+  defaultRuleSet:
+    $ref: default-rule-set.yaml
+  displayName:
+    type: string
+    description: |
+      Name of the environment visible in the Control Center application. You can change this value without affecting the `environmentName`.
+  origins:
+    $ref: origins.yaml
+  ruleSetOrder:
+    $ref: ruleset-order.yaml
+  variableOverrides:
+    type: array
+    description: |
+      An optional list of variable set overrides to apply to this environment version. Overrides let you change the value of a variable for a specific environment version, without changing the variable's value in the workspace variable set.
+    items:
+      $ref: variable-override-item.yaml
+  variableSetVersion:
+    type: integer
+    description: |
+      Specifies the variable set version for use within rule sets. Variables reduce duplication and make your deployments more flexible, abstracting the detail away. You [define](https://techdocs.akamai.com/delivery-manager/reference/post-create-variable-set-version) global variables at the workspace level, setting overrides in specific environments as needed.
+    minimum: 1
+$schema: http://json-schema.org/draft-04/schema#

@@ -1,0 +1,38 @@
+type: object
+description: |
+  An action item: the fields common to every type, plus one type property that holds the type-specific data. The type property is named in camel case from `type`, exactly one is present, and you should ignore type properties you don't recognize.
+x-akamai:
+  file-path: schemas/action-item.yaml
+required:
+- actionItemId
+- type
+- priority
+- status
+- dismissible
+- target
+- computedAt
+properties:
+  type:
+    $ref: action-item-type.yaml
+  actionItemId:
+    type: string
+    description: |
+      An opaque identifier for the item. Don't parse it.
+    example: HOSTNAME_READINESS:HOSTNAME_SET:4521:v12
+  computedAt:
+    type: string
+    description: |
+      When the item was computed. Items are computed on request.
+    format: date-time
+  dismissible:
+    type: boolean
+    description: |
+      Whether the item can be dismissed right now, as decided by the item type's dismiss policy. Always `false` for older versions.
+  hostnameReadiness:
+    $ref: hostname-readiness.yaml
+  priority:
+    $ref: action-item-priority.yaml
+  status:
+    $ref: action-item-status.yaml
+  target:
+    $ref: action-item-target.yaml

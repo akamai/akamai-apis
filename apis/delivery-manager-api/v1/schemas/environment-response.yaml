@@ -1,0 +1,70 @@
+type: object
+x-akamai:
+  file-path: schemas/environment-response.yaml
+required:
+- environmentName
+- profile
+- fileId
+- environmentFileId
+- purgeCacheTag
+properties:
+  tags:
+    $ref: tags.yaml
+  description:
+    type: string
+    description: |
+      An optional description for the environment version to help you identify its specific purpose.
+    allOf:
+    - $ref: description.yaml
+  activeVersions:
+    type: array
+    items:
+      $ref: environment-active-version-details.yaml
+  additionalGroupIds:
+    $ref: additional-group-ids.yaml
+  createdTime:
+    $ref: date-time.yaml
+  defaultEnhancedDebugKey:
+    type: string
+    description: |
+      __Read-only__ System-generated, read-only debug key assigned when the environment is created. It stays the same for the life of the environment and can be used as the `debugKey` option of the `enhancedDebug` behavior. You can't set or change this value.
+    readOnly: true
+    pattern: ^[0-9a-fA-F]{64}$
+  developmentTestAccess:
+    $ref: development-test-access.yaml
+  displayName:
+    type: string
+    description: |
+      Name of the environment visible in the Control Center application. You can change this value without affecting the `environmentName`.
+    allOf:
+    - $ref: display-name.yaml
+  environmentFileId:
+    type: string
+    description: |
+      System assigned identifier for the environment, matching the identifier of the file that will be deployed to the
+      CDN.  Use this value when another Akamai system asks you to identify the environment,
+      for example when purging content for a list of environments.  This identifier
+      also appears in log lines for debugging.  Use `workspaceName` and `environmentName`
+      to identify the environment in Delivery Manager's own operations.
+  environmentName:
+    $ref: environment-name.yaml
+  fileId:
+    type: string
+    description: |
+      System assigned identifier that corresponds to the file that will be deployed to the CDN.  This identifier will appear in
+      log lines for debugging.  Deprecated in favor of `environmentFileId`, which
+      carries the same value.
+  latestVersion:
+    type: integer
+    description: |
+      Specifies the most recent version created in the environment. This version may not be active on any network, and you can still [edit](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version) it. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings.
+    minimum: 1
+  modifiedTime:
+    $ref: date-time.yaml
+  profile:
+    $ref: profile.yaml
+  purgeCacheTag:
+    type: string
+    description: |
+      Cache tag that identifies all content served by this environment.  Pass this value to the Fast Purge API to purge
+      the entire environment.

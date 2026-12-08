@@ -1,0 +1,26 @@
+type: object
+x-akamai:
+  file-path: schemas/hostname-set-versions-get-response.yaml
+required:
+- latestVersion
+- versions
+properties:
+  draftVersion:
+    type: integer
+    description: |
+      The version number of the service hostname set version that is currently in an [editable](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version) draft state. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings. Null if no draft version exists.
+    minimum: 1
+  latestVersion:
+    type: integer
+    description: |
+      Specifies the most recent version created in the service hostname set. This version may not be active on any network, and you can still [edit](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version) it. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings.
+    minimum: 1
+  links:
+    $ref: pagination-links.yaml
+  versions:
+    type: array
+    description: |
+      Lists all versions of the service hostname set. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version) a version until it is activated. Once activated, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new version to edit its settings.
+    items:
+      $ref: hostname-set-versions-item.yaml
+$schema: http://json-schema.org/draft-04/schema#

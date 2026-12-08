@@ -1,0 +1,37 @@
+x-akamai:
+  file-path: paths/environment-token.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/token
+x-akamai-descriptor-tools:
+  displayName: environmentToken
+  group: Environment Token
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+post:
+  operationId: post-environment-token
+  summary: Replace an environment access token
+  tags:
+  - Environments
+  description: |
+    This operation revokes the current test token for a `DEVELOPMENT` environment and issues a new one, valid for 30 days. Use it when a token leaks, or to reset the expiry without reactivating. Only one token is active per environment at a time, so the previous token stops working immediately.
+
+    The new token also appears as `developmentTestAccess.token` in [Get an environment](https://techdocs.akamai.com/delivery-manager/reference/get-environment) response data.
+  responses:
+    200:
+      description: |
+        The response contains the replacement token and its expiration date.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-token-response.json
+          schema:
+            $ref: ../schemas/environment-token-response.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

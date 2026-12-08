@@ -1,0 +1,62 @@
+type: object
+x-akamai:
+  file-path: schemas/hostname-sets-get-response.yaml
+required:
+- hostnameSets
+properties:
+  hostnameSets:
+    type: array
+    description: |
+      Service hostnames are fully qualified domain names (FQDN) that resolve requests from a client to the Akamai edge server and identify traffic rules. You group hostnames into sets to centrally manage shared settings, including certificates, edge hostname assignments, and TLS, for reuse across environments.
+    items:
+      type: object
+      required:
+      - hostnameSetName
+      properties:
+        activeVersions:
+          type: array
+          items:
+            $ref: hostname-set-active-versions.yaml
+        displayName:
+          type: string
+          description: |
+            Name of the service hostname set visible in the Control Center application. You can change this value without affecting the `hostnameSetName`.
+        hostnameSetName:
+          type: string
+          description: |
+            Name of the service hostname set that uniquely identifies it within a workspace. 
+          allOf:
+          - $ref: identifier-name-pattern.yaml
+        latestVersionInfo:
+          type: object
+          description: |
+            Information about the latest version of this hostname set.
+          properties:
+            hasEnhancedTlsHostnames:
+              type: boolean
+              description: |
+                Whether this version includes any service hostnames with Enhanced TLS security level.
+            hostnameCount:
+              type: integer
+              description: |
+                Number of service hostnames present in this set version.
+            isEditable:
+              type: boolean
+              description: |
+                Indicates whether the service hostname set version is [editable](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version). Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings.
+            latestVersion:
+              $ref: version.yaml
+            targetDevTestEnvironments:
+              type: array
+              description: |
+                Specifies the environments with the `DEVELOPMENT` profile where test traffic for a service hostname set version currently routes. A service hostname set can route to many different `DEVELOPMENT` environments. If the array is empty, this version doesn't route traffic to any `DEVELOPMENT` environment.
+              minItems: 0
+              items:
+                type: string
+            targetEnvironment:
+              type: string
+              description: |
+                Specifies the environment with the `PRODUCTION` or `TESTING` profile where live traffic for a service hostname set version currently routes. A service hostname set version can route to only one such environment.
+  links:
+    $ref: pagination-links.yaml
+$schema: http://json-schema.org/draft-04/schema#

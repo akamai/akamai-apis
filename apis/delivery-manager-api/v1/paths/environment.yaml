@@ -1,0 +1,99 @@
+x-akamai:
+  file-path: paths/environment.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}
+x-akamai-descriptor-tools:
+  displayName: environment
+  group: Environment
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+get:
+  operationId: get-environment
+  summary: Get an environment
+  tags:
+  - Environments
+  description: |
+    This operation gets details for the latest version of an environment and indicates which versions are currently active on particular networks. Environments are isolated variants of an application or service at a specific stage of its lifecycle, such as development, testing, or production. Each environment maintains independent rule sets and variables. Environments support versioning and promotion, enabling teams to develop, validate, and deploy configuration changes safely and efficiently without affecting other stages.
+
+    For an active environment with the `DEVELOPMENT` profile, the response also includes `developmentTestAccess`, which carries the test token, its expiry, and the staging hostname you target to send test traffic to this environment.
+  responses:
+    200:
+      description: |
+        The response shows details of the requested environment.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-get-response.json
+          schema:
+            $ref: ../schemas/environment-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-update-environment
+  summary: Update an environment
+  tags:
+  - Environments
+  description: |
+    This operation modifies an exisitng environment. Once you set the `environmentName` and `profile` fields when creating an environment, you can't change them.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/environment-put-request.json
+        schema:
+          $ref: ../schemas/environment-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated environment.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-put-response.json
+          schema:
+            $ref: ../schemas/environment-put-response.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'
+delete:
+  operationId: delete-environment
+  summary: Delete an environment
+  tags:
+  - Environments
+  description: |
+    This operation deletes an environment, which you can only do after removing any versions and activations it references.
+  responses:
+    204:
+      description: |
+        Successfully deleted the specified environment.
+  x-dm-auth:
+    action: DELETE
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

@@ -1,0 +1,46 @@
+type: object
+description: |
+  How many CP codes a contract can have, and how many you can still create.
+x-akamai:
+  file-path: schemas/contract-cp-code-limits-response.yaml
+required:
+- cpCodeLimit
+- currentCapacity
+properties:
+  cpCodeLimit:
+    type: integer
+    description: |
+      The maximum number of CP codes the limit allows.
+    minimum: 0
+  currentCapacity:
+    type: integer
+    description: |
+      The number of CP codes you can still create before you reach `cpCodeLimit`. This goes negative when you already hold more CP codes than the limit allows.
+  limitType:
+    type: string
+    description: |
+      The scope that `cpCodeLimit` applies to.
+
+      <details>
+      <summary>
+      Show details on supported values
+      </summary>
+      <ul>
+      <li><code>ACCOUNT</code>. The limit covers every CP code in your account, across all its contracts.</li>
+      <li><code>CONTRACT</code>. The limit covers only the CP codes on this contract.</li>
+      <li><code>GLOBAL</code>. The platform-wide default limit applies, because neither your account nor this contract sets its own.</li>
+      </ul>
+      </details>
+    x-akamai:
+      enum-descriptions:
+        ACCOUNT: |
+          The limit covers every CP code in your account, across all its contracts.
+        CONTRACT: |
+          The limit covers only the CP codes on this contract.
+        GLOBAL: |
+          The platform-wide default limit applies, because neither your account nor this contract sets its own.
+    enum:
+    - ACCOUNT
+    - CONTRACT
+    - GLOBAL
+$schema: http://json-schema.org/draft-04/schema#

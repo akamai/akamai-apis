@@ -1,0 +1,26 @@
+type: object
+x-akamai:
+  file-path: schemas/origin-versions-get-response.yaml
+required:
+- versions
+properties:
+  links:
+    $ref: pagination-links.yaml
+  versions:
+    type: array
+    description: |
+      Lists versions of an origin, including the environments that reference particular versions.
+    items:
+      type: object
+      required:
+      - version
+      properties:
+        version:
+          $ref: version.yaml
+        activeInEnvironments:
+          type: array
+          description: |
+            Lists active environments that reference this origin version. If empty, this origin version isn't referenced in any environment.
+          items:
+            type: string
+$schema: http://json-schema.org/draft-04/schema#

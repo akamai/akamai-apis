@@ -1,0 +1,139 @@
+type: object
+description: |
+  A summary of workspaces for the specified contract.
+x-akamai:
+  file-path: schemas/workspaces-summary-response.yaml
+required:
+- workspaces
+properties:
+  links:
+    $ref: pagination-links.yaml
+  workspaces:
+    type: array
+    description: |
+      Lists workspaces for the specified contract.
+    items:
+      type: object
+      description: |
+        Specifies details for a workspace.
+      required:
+      - workspaceName
+      - contractId
+      - defaultGroupId
+      - productId
+      - modifiedTime
+      - createdTime
+      - environmentCount
+      - hostnameSetCount
+      - recentEnvironments
+      - recentHostnameSets
+      properties:
+        tags:
+          $ref: tags.yaml
+        description:
+          type: string
+        additionalGroupIds:
+          $ref: additional-group-ids.yaml
+        contractId:
+          type: string
+          description: |
+            Unique identifier for the contract, linking to billing or licensing agreements.
+        createdBy:
+          type: string
+          description: |
+            User identifier for the person who created the workspace.
+        createdTime:
+          $ref: date-time.yaml
+        defaultGroupId:
+          $ref: group-id.yaml
+        displayName:
+          type: string
+          description: |
+            Name of the workspace visible in the Control Center application. You can change this value without affecting the `workspaceName`.
+        environmentCount:
+          type: integer
+          description: |
+            The number of environments defined in the workspace.
+        hostnameCount:
+          type: integer
+          description: |
+            The total number of service hostnames across all service hostname sets in the workspace.
+        hostnameSetCount:
+          type: integer
+          description: |
+            The number of service hostname sets defined in the workspace.
+        modifiedBy:
+          type: string
+          description: |
+            User identifier for the person who last modified the workspace.
+        modifiedTime:
+          $ref: date-time.yaml
+        productId:
+          $ref: product-id.yaml
+        recentEnvironments:
+          type: array
+          description: |
+            Up to five most recently updated environments in the workspace.
+          maxItems: 5
+          items:
+            type: object
+            description: |
+              Specifies details for a recently updated environment.
+            required:
+            - environmentName
+            - profile
+            properties:
+              activeVersions:
+                type: array
+                items:
+                  $ref: environment-active-version-details.yaml
+              displayName:
+                type: string
+                description: |
+                  Name of the environment visible in the Control Center application. You can change this value without affecting the `environmentName`.
+              environmentName:
+                type: string
+                description: |
+                  Name of the environment, unique within the workspace.
+                allOf:
+                - $ref: identifier-name-pattern.yaml
+              latestVersion:
+                type: integer
+                description: |
+                  Specifies the most recent version created in the environment.
+              profile:
+                $ref: profile.yaml
+        recentHostnameSets:
+          type: array
+          description: |
+            Up to five most recently updated service hostname sets in the workspace.
+          maxItems: 5
+          items:
+            type: object
+            description: |
+              Specifies details for a recently updated service hostname set.
+            required:
+            - hostnameSetName
+            - hostnameCount
+            properties:
+              displayName:
+                type: string
+                description: |
+                  Name of the service hostname set visible in the Control Center application. You can change this value without affecting the `hostnameSetName`.
+              hostnameCount:
+                type: integer
+                description: |
+                  The number of service hostnames in the service hostname set.
+              hostnameSetName:
+                type: string
+                description: |
+                  Name of the service hostname set that uniquely identifies it within a workspace. 
+                allOf:
+                - $ref: identifier-name-pattern.yaml
+        workspaceName:
+          type: string
+          description: |
+            Name of the workspace that unifies all resources for your application or service. You set this when you [create the workspace](https://techdocs.akamai.com/delivery-manager/reference/post-create-workspace).
+          allOf:
+          - $ref: identifier-name-pattern.yaml
+$schema: http://json-schema.org/draft-04/schema#

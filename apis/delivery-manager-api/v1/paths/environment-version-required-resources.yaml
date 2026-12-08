@@ -1,0 +1,41 @@
+x-akamai:
+  file-path: paths/environment-version-required-resources.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/{version}/required-resources
+x-akamai-descriptor-tools:
+  displayName: environmentVersionRequiredResources
+  group: Environment Version Required Resources
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-environment-version-required-resources
+  summary: Get validation resources
+  tags:
+  - Environment versions
+  description: |
+    "Gets the resources associated with a specific environment version. The response includes all resources required to
+    validate the version and may contain additional metadata or related resources.
+    Use this to understand dependencies and requirements when preparing for activation
+    or troubleshooting. \n\n**Note:** These resources may differ from those returned
+    by the [Get an environment version](https://techdocs.akamai.com/delivery-manager/reference/get-environment-version) operation, which
+    focuses on configuration rather than validation needs.\n"
+  responses:
+    200:
+      description: |
+        The response shows all resources required to validate the version, optionally containing additional metadata or related resources.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-version-get-required-resources-response.json
+          schema:
+            $ref: ../schemas/environment-version-get-required-resources-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

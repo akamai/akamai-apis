@@ -1,0 +1,23 @@
+type: object
+description: |
+  Shared settings define the edge hostnames, TLS standards, and certificate types for the entire service hostname set. Every service hostname in the collection inherits these shared settings automatically.
+
+  You can also override these settings for individual service hostnames within the set. This allows you to customize configurations as needed while maintaining a consistent baseline across your service hostnames.
+x-akamai:
+  file-path: schemas/default-settings.yaml
+required:
+- certificateConfiguration
+- edgeHostnameConfiguration
+- secureNetwork
+properties:
+  certificateConfiguration:
+    $ref: certificate-configuration.yaml
+  edgeHostnameConfiguration:
+    $ref: edge-hostname-configuration.yaml
+  secureNetwork:
+    type: string
+    description: |
+      Specifies the protection level for your service hostnames. `ENHANCED_TLS` offers high-assurance security for PCI/FedRAMP compliance, supporting custom and older non-SNI clients. `STANDARD_TLS` provides secure, efficient delivery (ISO/SOX compliant) for general content using SNI. Enhanced TLS is mandatory for high-security sites, while Standard TLS suits general web traffic.
+    enum:
+    - ENHANCED_TLS
+    - STANDARD_TLS
