@@ -1,0 +1,26 @@
+type: object
+x-akamai:
+  file-path: schemas/resources-response.yaml
+required:
+- resourceTypes
+properties:
+  resourceTypes:
+    type: object
+    description: |
+      The different types of resources available for the workspace. The structure of the resources varies based on their type.
+    additionalProperties:
+      type: object
+      required:
+      - status
+      - resources
+      properties:
+        resources:
+          type: object
+          description: |
+            Specifies available resource objects that you can reference within workspace components. For example, CP codes you can assign to a `cpCode` behavior.
+        status:
+          description: |
+            Indicates whether the system successfully retrieved the data. The value is `OK` if the resource type is available and functioning properly, even if empty when no items exist, or `FAILURE` if there was an issue retrieving or processing the resource type data.
+          enum:
+          - OK
+          - FAILURE

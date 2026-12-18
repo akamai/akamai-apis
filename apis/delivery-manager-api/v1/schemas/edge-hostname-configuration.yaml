@@ -1,0 +1,42 @@
+type: object
+description: |
+  Edge hostname settings for a service hostname set or individual service hostname overrides. An edge hostname is a DNS-based CNAME target that directs end-user traffic to the nearest or most optimal edge server, rather than your origin server.
+x-akamai:
+  file-path: schemas/edge-hostname-configuration.yaml
+required:
+- edgeHostnameType
+properties:
+  edgeHostname:
+    type: string
+    description: |
+      An edge hostname consists of a prefix, usually your service hostname, and an Akamai-specific `suffix` related to a security level for client-to-edge traffic. The final DNS CNAME combines the two, for example `www.example.com.edgesuite.net`. While the prefix can be any unique string not reserved in the system, use your service hostname as best practice.
+    maxLength: 255
+    allOf:
+    - $ref: edge-hostname-pattern.yaml
+  edgeHostnameType:
+    type: string
+    description: |
+      Specifies the edge hostname type to assign to your service hostnames. `PER_HOSTNAME` assigns a new edge hostname to each service hostname separately, `STANDARD` shares a single edge hostname across all service hostnames within a set, and `OTHER` allows you to specify a custom edge hostname.
+    enum:
+    - PER_HOSTNAME
+    - STANDARD
+    - OTHER
+  httpsServiceBinding:
+    type: string
+    description: |
+      The HTTPS service binding resource DNS record improves client performance and privacy by informing about alternative service endpoints. The record's Application-Layer Protocol Negotiation (ALPN) attribute informs clients of supported protocols in advance, reducing connection round trips. Possible values include `H3` for HTTP/3 (QUIC), `H2` for HTTP/2, or `H2_AND_H3` for both protocols. For more information, see the [RFC 9461](https://datatracker.ietf.org/doc/html/rfc9461) specification.
+    enum:
+    - H2_AND_H3
+    - H2
+    - H3
+  ipVersionBehavior:
+    type: string
+    description: |
+      Specifies the IP protocol behavior associated with the edge hostname. New edge hostnames use IPv4 and IPv6 dual stack (`IPV6_IPV4_DUALSTACK`) by default. To disable IPv6, update the edge hostname directly. Existing edge hostnames retain their configured IP behavior. Omit this member for `OTHER` configurations.
+    enum:
+    - IPV4
+    - IPV6_IPV4_DUALSTACK
+  suffix:
+    type: string
+    description: |
+      An Akamai-specific suffix related to a security level for client-to-edge traffic, such as `edgesuite.net` for Standard TLS, or `edgekey.net` for Enhanced TLS.

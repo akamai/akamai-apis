@@ -1,0 +1,51 @@
+type: object
+description: |
+  The response shows details for an environment version.
+x-akamai:
+  file-path: schemas/environment-version-response.yaml
+required:
+- ruleSetOrder
+properties:
+  description:
+    type: string
+    description: |
+      An optional description for the environment version to help you identify its specific purpose.
+  version:
+    $ref: version.yaml
+  createdTime:
+    $ref: date-time.yaml
+  defaultRuleSet:
+    $ref: default-rule-set.yaml
+  displayName:
+    type: string
+    description: |
+      Name of the environment visible in the Control Center application. You can change this value without affecting the `environmentName`.
+  isEditable:
+    type: boolean
+    description: |
+      Indicates whether the environment version is [editable](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version). Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings.
+  latestVersion:
+    type: integer
+    description: |
+      The latest version number for this environment. This reflects the most recently created version. When `reuseVersions` is `true` on a create request, Delivery Manager doesn't update this field.
+  modifiedTime:
+    $ref: date-time.yaml
+  origins:
+    $ref: origins.yaml
+  ruleFormat:
+    type: string
+    description: |
+      Specifies a versioned set of behaviors and criteria available for a product and the set of modules it may enable, with allowed options and option values.
+  ruleSetOrder:
+    $ref: ruleset-order.yaml
+  variableOverrides:
+    type: array
+    description: |
+      An optional list of variable set overrides to apply to this environment version. Overrides let you change the value of a variable for a specific environment version, without changing the variable's value in the workspace variable set.
+    items:
+      $ref: variable-override-item.yaml
+  variableSetVersion:
+    type: integer
+    description: |
+      Specifies the variable set version for use within rule sets. Variables reduce duplication and make your deployments more flexible, abstracting the detail away. You [define](https://techdocs.akamai.com/delivery-manager/reference/post-create-variable-set-version) global variables at the workspace level, setting overrides in specific environments as needed.
+    minimum: 1

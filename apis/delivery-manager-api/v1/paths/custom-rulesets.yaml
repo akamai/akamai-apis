@@ -1,0 +1,69 @@
+x-akamai:
+  file-path: paths/custom-rulesets.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/rule-sets
+x-akamai-descriptor-tools:
+  displayName: customRules
+  group: Custom Rules
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+post:
+  operationId: post-create-custom-rules
+  summary: Create a custom rule set
+  tags:
+  - Rule sets
+  description: |
+    This operation creates a custom rule set. Custom rules offer detailed control and conditional logic to process requests to your application or service, overriding default settings when specified. Use the environment version's `ruleSetOrder` array to manage how rule sets execute. For the behaviors and match criteria you can use in a rule, see the [Delivery Manager rules catalog](https://techdocs.akamai.com/delivery-mgr-rules/reference/delivery-manager-rules-api).
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/custom-rules-create-request.json
+        schema:
+          $ref: ../schemas/custom-rules-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new custom rule set, which you can GET at the URL in the `Location` header.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/custom-rules-create-response.json
+          schema:
+            $ref: ../schemas/custom-rules-create-response.yaml
+  x-dm-auth:
+    mode: MANUAL
+get:
+  operationId: get-custom-rules-listing
+  summary: List custom rule sets
+  tags:
+  - Rule sets
+  description: |
+    This operation lists all custom rule sets in your environment.
+  parameters:
+  - $ref: ../parameters/tags-query.yaml
+  responses:
+    200:
+      description: |
+        The response lists custom rule sets available for the specified environment.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/custom-rulesets-get-response.json
+          schema:
+            $ref: ../schemas/custom-rulesets-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

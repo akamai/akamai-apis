@@ -1,0 +1,38 @@
+x-akamai:
+  file-path: paths/latest-environment-version.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/latest
+x-akamai-descriptor-tools:
+  displayName: latestEnvironmentVersion
+  group: Latest Environment Version
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+get:
+  operationId: get-latest-environment-version
+  summary: Get the latest environment version
+  tags:
+  - Environment versions
+  description: |
+    This operation gets the most recently created version of an environment, whether or not it's active on any network. Use it to find the version you're currently editing, since a new version stays editable until you activate it. To get the version currently serving traffic instead, use [Get an active environment version](https://techdocs.akamai.com/delivery-manager/reference/get-active-environment-version), which resolves per network.
+  responses:
+    200:
+      description: |
+        The response shows the latest environment version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/active-environment-version-get-response.json
+          schema:
+            $ref: ../schemas/active-environment-version-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

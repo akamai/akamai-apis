@@ -1,0 +1,81 @@
+x-akamai:
+  file-path: paths/environments.yaml
+  path-for-file: /workspaces/{workspaceName}/environments
+x-akamai-descriptor-tools:
+  displayName: environments
+  group: Environments
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-create-environment
+  summary: Create an environment
+  tags:
+  - Environments
+  description: |
+    This operation creates a new environment. Environments are isolated variants of an application or service at a specific stage of its lifecycle, such as development, testing, or production. Each environment maintains independent rule sets and variables. Environments support versioning and promotion, enabling teams to develop, validate, and deploy configuration changes safely and efficiently without affecting other stages.
+
+    The contract quota headers apply to all profiles. The testing or development workspace quota headers apply only to the corresponding profile; production has no profile-specific quota headers.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/environment-create-request.json
+        schema:
+          $ref: ../schemas/environment-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new environment, which you can GET at the URL in the `Location` header.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+        X-Limit-Development-Environments-Per-Workspace-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Development-Environments-Per-Workspace-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+        X-Limit-Environments-Per-Contract-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Environments-Per-Contract-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+        X-Limit-Testing-Environments-Per-Workspace-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Testing-Environments-Per-Workspace-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-create-response.json
+          schema:
+            $ref: ../schemas/environment-create-response.yaml
+    422:
+      $ref: ../errors/resource-quota-422.yaml
+  x-dm-auth:
+    mode: MANUAL
+get:
+  operationId: get-environments-listing
+  summary: List environments
+  tags:
+  - Environments
+  description: |
+    This operation lists all environments in your workspace. Environments are isolated variants of an application or service at a specific stage of its lifecycle, such as development, testing, or production. Each environment maintains independent rule sets and variables. Environments support versioning and promotion, enabling teams to develop, validate, and deploy configuration changes safely and efficiently without affecting other stages.
+  parameters:
+  - $ref: ../parameters/tags-query.yaml
+  responses:
+    200:
+      description: |
+        The response lists environments available for the specified workspace.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environments-get-response.json
+          schema:
+            $ref: ../schemas/environments-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

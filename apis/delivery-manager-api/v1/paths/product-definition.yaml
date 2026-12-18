@@ -1,0 +1,27 @@
+x-akamai:
+  file-path: paths/product-definition.yaml
+  path-for-file: /products/{productId}
+x-akamai-descriptor-tools:
+  displayName: productDefinition
+  group: Product Definition
+parameters:
+- $ref: ../parameters/product-id-path.yaml
+get:
+  operationId: get-product-definition
+  summary: Get product definition
+  tags:
+  - Products
+  description: |
+    Gets the configuration components and defaults for your product. The response includes supported behavior and criteria versions, settings categories, and a template for creating new environment versions, complete with available origins and a starting default rule set. See the [Delivery Manager rules catalog](https://techdocs.akamai.com/delivery-mgr-rules/reference/delivery-manager-rules-api) for details on each behavior and the options it takes.
+  responses:
+    200:
+      description: |
+        The response shows a definition for the specified product.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/product-definition-get-response.json
+          schema:
+            $ref: ../schemas/product-definition-get-response.yaml
+  x-dm-auth:
+    mode: MANUAL

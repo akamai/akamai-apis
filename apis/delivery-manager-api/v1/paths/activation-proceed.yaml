@@ -1,0 +1,50 @@
+x-akamai:
+  file-path: paths/activation-proceed.yaml
+  path-for-file: /workspaces/{workspaceName}/activations/{activationId}/proceed
+x-akamai-descriptor-tools:
+  displayName: activationProceed
+  group: Activations
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/activation-id-path.yaml
+post:
+  operationId: post-proceed-activation
+  summary: Resume a paused activation
+  tags:
+  - Activations
+  description: |
+    Resumes a paused activation [initiated](https://techdocs.akamai.com/delivery-manager/reference/post-create-activation) with the `pauseBeforeActivating=true` query parameter. This operation succeeds only if the activation is in the `STAGED` status. The activation is processed asynchronously.
+
+    Before proceeding, the operation re-checks the account quota for service hostname set activations. It can return a [422](https://techdocs.akamai.com/delivery-manager/reference/422) resource quota error if the limit has been reached and the activation introduces hostnames not already counted. See [Create an activation](https://techdocs.akamai.com/delivery-manager/reference/post-create-activation) for the limit and counting details.
+  requestBody:
+    required: false
+    content:
+      application/json:
+        schema:
+          $ref: ../schemas/activation-proceed-request.yaml
+  responses:
+    202:
+      description: |
+        Activation has been accepted and will proceed asynchronously.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/activation-proceed-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    409:
+      $ref: ../errors/409.yaml
+    422:
+      $ref: ../errors/resource-quota-422.yaml
+    429:
+      $ref: ../errors/activation-quota-429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

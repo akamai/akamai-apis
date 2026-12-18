@@ -1,0 +1,75 @@
+type: string
+description: |
+  The activation's status.
+
+  <details>
+  <summary>
+  Show details on supported values
+  </summary>
+  <ul>
+  <li><code>ACCEPTED</code>. The activation request was accepted and queued for validation.</li>
+  <li><code>PENDING_VALIDATION</code>. Delivery Manager is validating the activation before submitting it.</li>
+  <li><code>FAILED_VALIDATION</code>. The validation failed before the network activation started. Review the validation results and fix the configuration. You can <a href="ref:post-cancel-activation">cancel</a> the activation.</li>
+  <li><code>STAGED</code>. The validation passed, and the activation is staged. You can <a href="ref:post-cancel-activation">cancel</a> the activation or review the validation results and <a href="ref:post-proceed-activation">resume</a>.</li>
+  <li><code>PENDING</code>. The activation is initializing.</li>
+  <li><code>PENDING_FULL_ROLLOUT</code>. The activation target is active on the main subset of edge servers that handle live traffic. While rollout continues to the rest of the network, Akamai continues to monitor infrastructure and performance for any problems. You can run your own safety checks.</li>
+  <li><code>PENDING_MONITORING</code>. After the activation target is active across the entire network, Akamai continues to monitor infrastructure and performance for errors. You can also run your own safety checks, for example using the <a href="https://techdocs.akamai.com/test-ctr/reference/api">Test Center API</a>.</li>
+  <li><code>PENDING_DEACTIVATION</code>. The deactivation is initializing to stop serving traffic for the activation target.</li>
+  <li><code>PENDING_CANCELLATION</code>. Delivery Manager is cancelling the pending activation.</li>
+  <li><code>ACTIVE</code>. The activation is complete, and the activation target is currently serving traffic.</li>
+  <li><code>DEACTIVATED</code>. The deactivation completed, and the activation target no longer serves traffic.</li>
+  <li><code>FAILED</code>. The activation failed, and the target didn't deploy to the network.</li>
+  <li><code>ABORTED</code>. The pending activation has been <a href="ref:post-cancel-activation">cancelled</a>.</li>
+  <li><code>ERROR</code>. Delivery Manager encountered an unexpected error during activation.</li>
+  <li><code>INACTIVE</code>. Applies only to environment and service hostname set versions. The version's activation was deleted, or caused an error, so the version never activated on this network.</li>
+  </ul>
+  </details>
+x-akamai:
+  enum-descriptions:
+    ABORTED: |
+      The pending activation has been [cancelled](https://techdocs.akamai.com/delivery-manager/reference/post-cancel-activation).
+    ACCEPTED: |
+      The activation request was accepted and queued for validation.
+    ACTIVE: |
+      The activation is complete, and the activation target is currently serving traffic.
+    DEACTIVATED: |
+      The deactivation completed, and the activation target no longer serves traffic.
+    ERROR: |
+      Delivery Manager encountered an unexpected error during activation.
+    FAILED: |
+      The activation failed, and the target didn't deploy to the network.
+    FAILED_VALIDATION: |
+      The validation failed before the network activation started. Review the validation results and fix the configuration. You can [cancel](https://techdocs.akamai.com/delivery-manager/reference/post-cancel-activation) the activation.
+    INACTIVE: |
+      Applies only to environment and service hostname set versions. The version's activation was deleted, or caused an error, so the version never activated on this network.
+    PENDING: |
+      The activation is initializing.
+    PENDING_CANCELLATION: |
+      Delivery Manager is cancelling the pending activation.
+    PENDING_DEACTIVATION: |
+      The deactivation is initializing to stop serving traffic for the activation target.
+    PENDING_FULL_ROLLOUT: |
+      The activation target is active on the main subset of edge servers that handle live traffic. While rollout continues to the rest of the network, Akamai continues to monitor infrastructure and performance for any problems. You can run your own safety checks.
+    PENDING_MONITORING: |
+      After the activation target is active across the entire network, Akamai continues to monitor infrastructure and performance for errors. You can also run your own safety checks, for example using the [Test Center API](https://techdocs.akamai.com/test-ctr/reference/api).
+    PENDING_VALIDATION: |
+      Delivery Manager is validating the activation before submitting it.
+    STAGED: |
+      The validation passed, and the activation is staged. You can [cancel](https://techdocs.akamai.com/delivery-manager/reference/post-cancel-activation) the activation or review the validation results and [resume](https://techdocs.akamai.com/delivery-manager/reference/post-proceed-activation).
+  file-path: schemas/activation-status.yaml
+enum:
+- ACCEPTED
+- PENDING_VALIDATION
+- FAILED_VALIDATION
+- STAGED
+- PENDING
+- PENDING_FULL_ROLLOUT
+- PENDING_MONITORING
+- PENDING_DEACTIVATION
+- PENDING_CANCELLATION
+- ACTIVE
+- DEACTIVATED
+- FAILED
+- ABORTED
+- ERROR
+- INACTIVE

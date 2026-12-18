@@ -1,0 +1,60 @@
+type: object
+description: |
+  Describes an activation request and its status. The activation target can be an environment version, service hostname set versions, or both.
+x-akamai:
+  file-path: schemas/activation-dto.yaml
+required:
+- activationId
+- activationStatus
+properties:
+  type:
+    $ref: activation-type.yaml
+  activationId:
+    type: string
+    description: |
+      The activation's unique identifier.
+  activationStatus:
+    $ref: activation-status.yaml
+  availableActions:
+    type: array
+    description: |
+      Actions you can perform on this activation in its current state. Possible values are `proceed` and `cancel`.
+    items:
+      type: string
+  completedAt:
+    type: string
+    description: |
+      When the activation reached a terminal status. Absent for non-terminal activations.
+    format: date-time
+  environment:
+    $ref: environment-reference.yaml
+  estimatedTimeToNextStatus:
+    type: string
+    description: |
+      Estimated time to reach the next activation status.
+    format: date-time
+  hostnameSets:
+    $ref: hostname-set-reference-list.yaml
+  isFast:
+    type: boolean
+    description: |
+      Indicates whether this is a fast metadata activation. Absent when not yet known.
+  network:
+    $ref: akamai-network.yaml
+  proceededAt:
+    type: string
+    description: |
+      When the activation proceeded. Logged once the activation reaches the `PENDING` status.
+    format: date-time
+  statusUpdatedAt:
+    type: string
+    description: |
+      When the `activationStatus` last changed.
+    format: date-time
+  submittedAt:
+    type: string
+    description: |
+      When the activation initiated.
+    format: date-time
+  validationResults:
+    $ref: validation-results.yaml

@@ -1,0 +1,42 @@
+x-akamai:
+  file-path: paths/active-environment-version.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/active
+x-akamai-descriptor-tools:
+  displayName: activeEnvironmentVersion
+  group: Active Environment Version
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+get:
+  operationId: get-active-environment-version
+  summary: Get an active environment version
+  tags:
+  - Environment versions
+  description: |
+    This operation gets the currently active environment version on a given network, with its default rule set, rule set order, origins, and other configuration details. An environment can have a different version active on each network it's deployed to.
+
+    How you specify the network depends on the environment's profile. For a `PRODUCTION` or `TESTING` environment, `network` is required: `PRODUCTION` or `STAGING`. For a `DEVELOPMENT` environment, omit it. These activate on a single network, and the operation ignores the parameter if you send it. If no version is active on the resolved network, the operation responds with a [404](https://techdocs.akamai.com/delivery-manager/reference/404) error. To get the most recently created version instead of the active one, run [Get the latest environment version](https://techdocs.akamai.com/delivery-manager/reference/get-latest-environment-version).
+  parameters:
+  - $ref: ../parameters/network-query.yaml
+  responses:
+    200:
+      description: |
+        The response shows the active environment version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/active-environment-version-get-response.json
+          schema:
+            $ref: ../schemas/active-environment-version-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectTypes:
+    - DEV_ENVIRONMENT
+    - PROD_ENVIRONMENT
+    target:
+      environmentName: '{environmentName}'
+      workspaceName: '{workspaceName}'

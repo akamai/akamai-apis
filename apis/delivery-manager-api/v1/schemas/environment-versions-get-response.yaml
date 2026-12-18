@@ -1,0 +1,20 @@
+type: object
+x-akamai:
+  file-path: schemas/environment-versions-get-response.yaml
+required:
+- versions
+- links
+properties:
+  latestVersion:
+    type: integer
+    description: |
+      Specifies the most recent version created in the environment. This version may not be active on any network, and you can still [edit](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version) it. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings.
+    minimum: 1
+  links:
+    $ref: pagination-links.yaml
+  versions:
+    type: array
+    description: |
+      Lists all versions of an environment, available within an `items` array. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-environment-version) a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment-version) a new one to edit its settings.
+    items:
+      $ref: environment-version-item.yaml

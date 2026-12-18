@@ -1,0 +1,115 @@
+x-akamai:
+  file-path: paths/workspaces.yaml
+  path-for-file: /workspaces
+x-akamai-descriptor-tools:
+  displayName: workspaces
+  group: Workspaces
+post:
+  operationId: post-create-workspace
+  summary: Create a workspace
+  tags:
+  - Workspaces
+  description: |
+    This operation creates a workspace. A workspace stores all configurations for your service, such as environments, origins, hostnames, and rules, keeping them separate from other workspaces in your account.
+
+    You use workspaces to:
+    - Manage all software development phases of your service as distinct environments.
+    - Manage content delivery for a collection of hostnames that share similar settings.
+    - Define ownership boundaries to support easy team collaboration.
+    - Unify all resources pertaining to your application or service.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/workspace-create-request.json
+        schema:
+          $ref: ../schemas/workspace-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new workspace, which you can GET at the URL in the `Location` header.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+        X-Limit-Workspaces-Per-Contract-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Workspaces-Per-Contract-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-create-response.json
+          schema:
+            $ref: ../schemas/workspace-create-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    413:
+      $ref: ../errors/413.yaml
+    415:
+      $ref: ../errors/415.yaml
+    422:
+      $ref: ../errors/resource-quota-422.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL
+get:
+  operationId: get-workspaces
+  summary: List workspaces
+  tags:
+  - Workspaces
+  description: |
+    This operation lists all workspaces in your account, optionally filtered by query parameters.
+  parameters:
+  - $ref: ../parameters/page-size-query.yaml
+  - $ref: ../parameters/page-query.yaml
+  - $ref: ../parameters/contract-ids-query.yaml
+  - $ref: ../parameters/group-ids-query.yaml
+  - $ref: ../parameters/product-ids-query.yaml
+  - $ref: ../parameters/search-query.yaml
+  - $ref: ../parameters/tags-query.yaml
+  - $ref: ../parameters/if-match-header.yaml
+  responses:
+    200:
+      description: |
+        The response lists available workspaces.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspaces-get-response.json
+          schema:
+            $ref: ../schemas/workspaces-get-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    406:
+      $ref: ../errors/406.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: PRE_AUTH_COLLECTION

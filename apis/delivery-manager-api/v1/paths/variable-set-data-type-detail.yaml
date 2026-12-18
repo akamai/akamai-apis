@@ -1,0 +1,45 @@
+x-akamai:
+  file-path: paths/variable-set-data-type-detail.yaml
+  path-for-file: /variable-set/data-types/{dataType}
+x-akamai-descriptor-tools:
+  displayName: VariableSetDataType
+  group: Variable Set Data Types
+parameters:
+- description: |
+    The name of the data type to describe.
+  name: dataType
+  in: path
+  required: true
+  schema:
+    $ref: ../schemas/variable-data-type.yaml
+get:
+  operationId: get-variable-set-data-type
+  summary: Get data type details
+  tags:
+  - Variable reference
+  description: |
+    This operation gets the schema, description, and an example value for a single supported build-time variable data type. Build-time variables resolve during activation and are ideal for static per-environment configuration.
+  responses:
+    200:
+      description: |
+        The response shows the schema and details of the requested data type.
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/variable-set-data-type-detail-response.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    406:
+      $ref: ../errors/406.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: PRE_AUTH_COLLECTION

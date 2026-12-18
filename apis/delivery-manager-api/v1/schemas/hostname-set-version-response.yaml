@@ -1,0 +1,32 @@
+type: object
+x-akamai:
+  file-path: schemas/hostname-set-version-response.yaml
+required:
+- hostnames
+- version
+properties:
+  version:
+    $ref: version.yaml
+  defaultCertQuota:
+    $ref: default-cert-quota.yaml
+  hostnames:
+    $ref: hostnames-list.yaml
+  isEditable:
+    type: boolean
+    description: |
+      Indicates whether the service hostname set version is [editable](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version). Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings.
+  sharedSettings:
+    $ref: shared-settings.yaml
+  targetDevTestEnvironments:
+    type: array
+    description: |
+      Specifies the environments with the `DEVELOPMENT` profile where test traffic for a service hostname set version currently routes. A service hostname set can route to many different `DEVELOPMENT` environments. If the array is empty, this version doesn't route traffic to any `DEVELOPMENT` environment. For the token and test DNS hostname to use when testing one of these environments, see `developmentTestAccess` in [Get an environment](https://techdocs.akamai.com/delivery-manager/reference/get-environment).
+    minItems: 0
+    items:
+      type: string
+  targetEnvironment:
+    type: string
+    description: |
+      Specifies the environment with the `PRODUCTION` or `TESTING` profile where live traffic for a service hostname set version currently routes. A service hostname set version can route to only one such environment.
+  validationResults:
+    $ref: validation-results.yaml

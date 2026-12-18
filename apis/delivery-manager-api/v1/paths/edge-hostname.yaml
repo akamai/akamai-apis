@@ -1,0 +1,29 @@
+x-akamai:
+  file-path: paths/edge-hostname.yaml
+  path-for-file: /edge-hostnames/{edgeHostname}
+x-akamai-descriptor-tools:
+  displayName: edgeHostnames
+  group: Edge Hostnames
+parameters:
+- $ref: ../parameters/edge-hostname-path.yaml
+get:
+  operationId: get-edge-hostname
+  summary: Get an edge hostname
+  tags:
+  - Edge hostnames
+  description: |
+    This operation gets an existing edge hostname identified by its fully qualified domain name. An edge hostname is a DNS-based CNAME target that maps end-user traffic for your service hostnames to the optimal edge server rather than your origin.
+  responses:
+    200:
+      description: |
+        The response shows the details of the requested edge hostname.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/edge-hostname-get-response.json
+          schema:
+            $ref: ../schemas/edge-hostname-get-response.yaml
+  x-dm-auth:
+    mode: MANUAL
+    target:
+      edgeHostname: '{edgeHostname}'

@@ -1,0 +1,70 @@
+{
+  "commands": [
+    {
+      "commandName": "new-workspace",
+      "method": "POST",
+      "url": "/delivery-manager/v1/workspaces",
+      "requestBody": {
+        "displayName": "Example.com",
+        "contractId": "K-0N7RAK71",
+        "defaultGroupId": "1234",
+        "description": "Example.com is an example configuration",
+        "productId": "Web_App_Accel",
+        "workspaceName": "example-dotcom",
+        "tags": [
+          "akamai-example"
+        ]
+      },
+      "requestHeaders": [
+        {
+          "headerName":  "If-Match",
+          "headerValue": "\"Some-ETag\""
+        }
+      ]
+    },
+    {
+      "commandName": "new-environment",
+      "method": "POST",
+      "url": "/delivery-manager/v1/workspaces/{{new-workspace.workspaceName}}/environments",
+      "requestBody": {
+        "environmentName": "my-service-prod",
+        "displayName": "My Service Prod",
+        "profile": {
+          "useCase": "PRODUCTION"
+        }
+      }
+    },
+    {
+      "commandName": "new-environment-version",
+      "method": "POST",
+      "url": "/delivery-manager/v1/workspaces/{{new-workspace.workspaceName}}/environments/{{new-environment.environmentName}}/versions",
+      "requestBody": {
+        "defaultRuleSet": {
+          "rules": {
+            "behaviors": [
+              {
+                "name": "originTemplate",
+                "options": {
+                  "hostname": "origin.example.com"
+                }
+              },
+              {
+                "name": "caching",
+                "options": {
+                  "behavior": "NO_STORE"
+                }
+              }
+            ]
+          }
+        },
+        "ruleSetOrder": [
+          {
+            "ruleSetName": "default-rule-set",
+            "enabled": true,
+            "namespace": "INLINE_RULES"
+          }
+        ]
+      }
+    }
+  ]
+}

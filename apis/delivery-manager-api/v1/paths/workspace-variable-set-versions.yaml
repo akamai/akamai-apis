@@ -1,0 +1,101 @@
+x-akamai:
+  file-path: paths/workspace-variable-set-versions.yaml
+  path-for-file: /workspaces/{workspaceName}/variable-set/versions
+x-akamai-descriptor-tools:
+  displayName: workspaceVariableSetVersions
+  group: Workspace Variable Set Versions
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-create-variable-set-version
+  summary: Create a new variable set version
+  tags:
+  - Workspace variables
+  description: |
+    This operation creates a new variable set version for use within rule sets. Variables reduce duplication and make your deployments more flexible, abstracting the detail away. You define global variables at the workspace level, setting overrides in specific environments as needed. Use this set to define static variables evaluated during compilation. For dynamic values computed at run-time during HTTP request processing, specify `runtimeVariables` in environment versions.
+  parameters:
+  - $ref: ../parameters/reuse-versions-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/workspace-variable-set-version-create-request.json
+        schema:
+          $ref: ../schemas/workspace-variable-set-version-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new variable set version, which you can GET at the URL in the `Location` header.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-variable-set-version-create-response.json
+          schema:
+            $ref: ../schemas/workspace-variable-set-version-create-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    413:
+      $ref: ../errors/413.yaml
+    415:
+      $ref: ../errors/415.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'
+  x-dm-ramd: true
+get:
+  operationId: get-list-variable-set-versions
+  summary: List variable set versions for a workspace
+  tags:
+  - Workspace variables
+  parameters:
+  - $ref: ../parameters/page-size-query.yaml
+  - $ref: ../parameters/page-query.yaml
+  responses:
+    200:
+      description: |
+        Paginated list of variable set versions
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-variable-set-versions-list-response.json
+          schema:
+            $ref: ../schemas/workspace-variable-set-versions-list-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

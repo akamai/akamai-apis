@@ -1,0 +1,63 @@
+x-akamai:
+  file-path: paths/origin-version.yaml
+  path-for-file: /origins/{originName}/versions/{version}
+x-akamai-descriptor-tools:
+  displayName: originVersion
+  group: Origin Version
+parameters:
+- $ref: ../parameters/origin-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-origin-version
+  summary: Get an origin version
+  tags:
+  - Origin versions
+  description: |
+    This operation gets details for an origin version. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-origin-version) a version until it's activated as part of an environment activation. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-origin-version) a new one to edit its settings. An origin specifies where the authoritative version of your application or service is available. You define origins as a combination of basic network settings like DNS name, hostname or IP, and port, and use environment rule sets to specify advanced settings, such as connection timeouts.
+  responses:
+    200:
+      description: |
+        The response shows the requested origin version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-version-get-response.json
+          schema:
+            $ref: ../schemas/origin-version-get-response.yaml
+  x-dm-auth:
+    mode: MANUAL
+put:
+  operationId: put-origin-version
+  summary: Update an origin version
+  tags:
+  - Origin versions
+  description: |
+    This operation modifies the settings of your existing origin version. You can modify a version until it's activated as part of an environment activation. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-origin-version) a new one to edit its settings.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/origin-version-put-request.json
+        schema:
+          $ref: ../schemas/origin-version-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated origin version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/origin-version-put-response.json
+          schema:
+            $ref: ../schemas/origin-version-put-response.yaml
+  x-dm-auth:
+    mode: MANUAL

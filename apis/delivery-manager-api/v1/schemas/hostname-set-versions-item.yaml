@@ -1,0 +1,41 @@
+type: object
+description: |
+  Summary for one hostname set version including its editability status, TLS configuration, and the list of Akamai networks it is currently active on.
+x-akamai:
+  file-path: schemas/hostname-set-versions-item.yaml
+required:
+- version
+- isEditable
+- hasEnhancedTlsHostnames
+- isEquivalentToStagingActiveVersion
+- environments
+properties:
+  version:
+    $ref: version.yaml
+  environments:
+    type: array
+    items:
+      $ref: hostname-set-version-environment-details.yaml
+  hasEnhancedTlsHostnames:
+    type: boolean
+    description: |
+      Whether this version includes any service hostnames with Enhanced TLS security level.
+  isEditable:
+    type: boolean
+    description: |
+      Indicates whether the service hostname set version is [editable](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version). Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings.
+  isEquivalentToStagingActiveVersion:
+    type: boolean
+    description: |
+      Whether this version's hostnames and settings are identical to those of the version currently active on the `AKAMAI_STAGING` network. Is `false` when no version is active on staging.
+  targetDevTestEnvironments:
+    type: array
+    description: |
+      Specifies the environments with the `DEVELOPMENT` profile where test traffic for this service hostname set version currently routes. If the array is empty, this version doesn't route traffic to any `DEVELOPMENT` environment.
+    minItems: 0
+    items:
+      type: string
+  targetEnvironment:
+    type: string
+    description: |
+      Specifies the environment with the `PRODUCTION` or `TESTING` profile where live traffic for this service hostname set version currently routes. Omitted if the version doesn't route to such an environment.

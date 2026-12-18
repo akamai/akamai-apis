@@ -1,0 +1,62 @@
+x-akamai:
+  file-path: paths/cpcodes.yaml
+  path-for-file: /cpcodes
+x-akamai-descriptor-tools:
+  displayName: cpCodes
+  group: CP Codes
+post:
+  operationId: post-create-cpcode
+  summary: Create a CP code
+  tags:
+  - CP codes
+  description: |
+    This operation creates a CP code. A content provider (CP) code is an identifier Akamai assigns to track the traffic your application or service delivers. You apply CP codes in your rule sets to separate the traffic you want to account for independently, then use them to break out usage in your billing and traffic reports.
+
+    Give the CP code the same product you assigned to the workspace where you use it. A mismatch can make your traffic reports attribute usage inconsistently. Each contract limits how many CP codes you can create, so check [Get CP code limits for a contract](https://techdocs.akamai.com/delivery-manager/reference/get-contract-cp-code-limits) first.
+
+    To change a CP code's name, time zone, or purgeability after you create it, use the [CP Codes and Reporting Groups API](https://techdocs.akamai.com/cp-codes/reference/api).
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/cpcode-create-request.json
+        schema:
+          $ref: ../schemas/cpcode-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new CP code, which you can also GET at the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/cpcode-create-response.json
+          schema:
+            $ref: ../schemas/cpcode-create-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    406:
+      $ref: ../errors/406.yaml
+    409:
+      $ref: ../errors/409.yaml
+    413:
+      $ref: ../errors/413.yaml
+    415:
+      $ref: ../errors/415.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

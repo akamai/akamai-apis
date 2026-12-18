@@ -1,0 +1,71 @@
+x-akamai:
+  file-path: paths/hostname-sets.yaml
+  path-for-file: /workspaces/{workspaceName}/hostname-sets
+x-akamai-descriptor-tools:
+  displayName: hostnameSets
+  group: Hostname Sets
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+post:
+  operationId: post-create-hostname-set
+  summary: Create a service hostname set
+  tags:
+  - Service hostnames
+  description: |
+    This operation creates a new set of service hostnames for your site or app, along with the initial version. Service hostnames are fully qualified domain names (FQDN) that resolve requests from a client to the Akamai edge server and identify traffic rules. You group hostnames into sets to centrally manage shared settings, including certificates, edge hostname assignments, and TLS, for reuse across environments.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/hostname-set-create-request.json
+        schema:
+          $ref: ../schemas/hostname-set-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new service hostname set, which you can GET at the URL in the `Location` header.
+      headers:
+        ETag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+        X-Limit-Hostname-Sets-Per-Workspace-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Hostname-Sets-Per-Workspace-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-set-create-response.json
+          schema:
+            $ref: ../schemas/hostname-set-create-response.yaml
+    422:
+      $ref: ../errors/resource-quota-422.yaml
+  x-dm-auth:
+    mode: MANUAL
+get:
+  operationId: get-hostname-sets
+  summary: List service hostname sets
+  tags:
+  - Service hostnames
+  description: |
+    This operation lists all service hostname sets in your workspace. Service hostnames resolve requests from a client to the Akamai edge server and identify traffic rules. You group hostnames into sets to centrally manage shared settings, including certificates, edge hostname assignments, and TLS, for reuse across environments.
+  parameters:
+  - $ref: ../parameters/target-environment-query.yaml
+  responses:
+    200:
+      description: |
+        The response lists details for service hostname sets available for a specified workspace.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-sets-get-response.json
+          schema:
+            $ref: ../schemas/hostname-sets-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

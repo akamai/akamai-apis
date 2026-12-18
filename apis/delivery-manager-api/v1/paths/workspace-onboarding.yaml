@@ -1,0 +1,42 @@
+x-akamai:
+  file-path: paths/workspace-onboarding.yaml
+  path-for-file: /workspace-onboarding
+x-akamai-descriptor-tools:
+  displayName: workspaceOnboarding
+  group: WorkspaceOnboarding
+post:
+  operationId: post-workspace-quickstart
+  summary: Quickstart
+  tags:
+  - Workspaces
+  description: |
+    Creates a foundational delivery architecture in a single batch request, including a workspace, production environment, routed service hostname set, and corresponding edge hostnames.
+
+    Applied defaults
+    - **Shared service hostname settings:** Sets `secureNetwork` to `STANDARD_TLS`, `certProvisioningType` to `DEFAULT`.
+    - **Automated edge hostname generation:** Automatically generates a unique edge hostname for each service hostname in the set using the `PER_HOSTNAME` pattern with `IPV6_IPV4_DUALSTACK` IP version behavior. The resulting edge hostnames are created based on the service hostname prefix and the shared suffix, forming a CNAME like `www.example.com.edgesuite.net`. This provides granular domain isolation and traffic control without duplicating shared infrastructure settings.
+
+    The response includes tokens for domain ownership and certificate validation. Once you complete domain validation, the setup is ready for [activation](https://techdocs.akamai.com/delivery-manager/reference/post-create-activation) on the Akamai edge network.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/workspace-onboarding-request.json
+        schema:
+          $ref: ../schemas/workspace-onboarding-request.yaml
+  responses:
+    202:
+      description: |
+        The response shows that the batch job initiated. To check its status or view the results once it completes, GET the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-onboarding-response.json
+          schema:
+            $ref: ../schemas/batch-create-response.yaml
+  x-dm-auth:
+    mode: MANUAL

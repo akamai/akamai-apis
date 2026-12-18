@@ -1,0 +1,25 @@
+type: object
+description: |
+  Test access details for an active `DEVELOPMENT` environment. It specifies the persisted test token and its expiration, a computed test DNS hostname you can use to send requests, and any warnings about the test hostname's reliability. It's present only for environments with the `DEVELOPMENT` profile that currently have an active version.
+
+  Before relying on these values, check `targetDevTestEnvironments` in [Get a service hostname set version](https://techdocs.akamai.com/delivery-manager/reference/get-hostname-set-version) data to confirm that a service hostname set version routes to this environment and is active on the `AKAMAI_STAGING` network. Environments and service hostname sets activate independently, so an environment can be active while nothing routes test traffic to it.
+x-akamai:
+  file-path: schemas/development-test-access.yaml
+properties:
+  expirationDate:
+    $ref: date-time.yaml
+  testDnsHostname:
+    type: string
+    description: |
+      The computed test DNS hostname to use as the test request's target. It's not present when Delivery Manager can't determine it. See `warnings`.
+  token:
+    type: string
+    description: |
+      The JWT test token issued when the environment was last activated. Send it as the value of the `Akamai-Env-Target` header on your test request. To revoke it and issue a replacement, run [Replace an environment access token](https://techdocs.akamai.com/delivery-manager/reference/post-environment-token).
+  warnings:
+    type: array
+    description: |
+      Conditions that make the test hostname unavailable or unreliable.
+    minItems: 0
+    items:
+      $ref: development-test-access-warning.yaml

@@ -1,0 +1,268 @@
+{
+  "productName": "Web_App_Accel",
+  "catalogVersion": "26.2",
+  "defaultToIpv6": true,
+  "secureIncluded": true,
+  "sharedCertSslIncluded": true,
+  "behaviorDefinitions": {
+    "cpCode": {
+      "1.3": {
+        "allowedForInclude": true,
+        "help": {
+          "project": "property-mgr",
+          "slug": "content-provider-code-beh"
+        },
+        "options": [
+          {
+            "defaultVal": false,
+            "name": "enableDefaultContentProviderCode",
+            "type": "switch",
+            "values": [
+              false,
+              true
+            ]
+          },
+          {
+            "name": "value",
+            "type": "cpcode",
+            "visible": {
+              "if": {
+                "attribute": "enableDefaultContentProviderCode",
+                "op": "neq",
+                "value": true
+              }
+            }
+          }
+        ],
+        "tags": [
+          "origin_settings"
+        ],
+        "validation": {
+          "conflictingXml": [
+            {
+              "scope": "request",
+              "severity": "warning",
+              "tags": [
+                "//reporting:cpcode"
+              ]
+            }
+          ],
+          "requiredStages": [
+            [
+              "client-request"
+            ]
+          ]
+        },
+        "version": "1.3",
+        "status": "CURRENT",
+        "grantedByModules": [
+          "Base_Product"
+        ]
+      }
+    }
+  },
+  "criteriaDefinitions": {
+    "filename": {
+      "1.1": {
+        "allowedForInclude": true,
+        "help": {
+          "project": "property-mgr",
+          "slug": "filename-match"
+        },
+        "options": [
+          {
+            "defaultVal": "IS_ONE_OF",
+            "name": "matchOperator",
+            "operator": "true",
+            "type": "enum",
+            "values": [
+              "IS_ONE_OF",
+              "IS_NOT_ONE_OF",
+              "IS_EMPTY",
+              "IS_NOT_EMPTY"
+            ]
+          },
+          {
+            "name": "values",
+            "placeholder": "Enter filenames",
+            "tokenSeparators": [
+              " "
+            ],
+            "type": "list",
+            "validation": {
+              "type": {
+                "kind": "standard_regex",
+                "regex": "filename",
+                "type": "regex"
+              }
+            },
+            "visible": {
+              "if": {
+                "attribute": "matchOperator",
+                "op": "in",
+                "value": [
+                  "IS_ONE_OF",
+                  "IS_NOT_ONE_OF"
+                ]
+              }
+            }
+          },
+          {
+            "defaultVal": true,
+            "name": "matchCaseSensitive",
+            "secondary": true,
+            "type": "boolean",
+            "values": [
+              false,
+              true
+            ],
+            "visible": {
+              "if": {
+                "attribute": "matchOperator",
+                "op": "in",
+                "value": [
+                  "IS_ONE_OF",
+                  "IS_NOT_ONE_OF"
+                ]
+              }
+            }
+          }
+        ],
+        "validation": {
+          "conflictingXml": {
+            "request": [
+              "//match:uri.filename"
+            ]
+          },
+          "requiredStages": "any"
+        },
+        "version": "1.1",
+        "status": "CURRENT",
+        "grantedByModules": [
+          "Base_Product"
+        ]
+      }
+    }
+  },
+  "externalResourceDefinitions": {
+    "cpcode": {
+      "collectionName": "availableCpCodes",
+      "type": "cpcode",
+      "versionJsonLocation": "/availableCpCodes"
+    },
+    "cloudWrapperFailoverMap": {
+      "collectionName": "cloudWrapperFailoverMap",
+      "description": "Cloud Wrapper failover map and associated SRO Maps",
+      "displayProperties": {
+        "id": "failoverMapName",
+        "name": "failoverMapName"
+      }
+    }
+  },
+  "validationRules": {
+    "requiredFeatures": {
+      "anyRule": [
+        "caching"
+      ],
+      "defaultRule": [
+        "cpCode",
+        "origin"
+      ]
+    }
+  },
+  "variableSupport": {
+    "internalPrefix": "builtin",
+    "internalVariables": {
+      "AKA_PM_CACHEABLE_OBJECT": "AKA_PM_CACHEABLE_OBJECT",
+      "AK_BASE_URL": "AK_BASE_URL",
+      "AK_CLIENT_IP": "AK_CLIENT_IP",
+      "AK_CLIENT_REAL_IP": "AK_CLIENT_REAL_IP",
+      "AK_CLIENT_RTT": "AK_CLIENT_RTT",
+      "AK_CLIENT_TRANSFER_TIME": "AK_CLIENT_TRANSFER_TIME",
+      "AK_CLIENT_TURNAROUND_TIME": "AK_CLIENT_TURNAROUND_TIME",
+      "AK_CONNECTED_CLIENT_IP": "AK_CONNECTED_CLIENT_IP",
+      "AK_CPCODE": "AK_CPCODE",
+      "AK_CURRENT_TIME": "AK_CURRENT_TIME",
+      "AK_DOMAIN": "AK_DOMAIN",
+      "AK_EDGEWORKERS_FAILURE": "AK_EDGEWORKERS_FAILURE",
+      "AK_EDGEWORKERS_RP_STATUS": "AK_EDGEWORKERS_RP_STATUS",
+      "AK_EDGEWORKERS_STATUS": "AK_EDGEWORKERS_STATUS",
+      "AK_EXTENSION": "AK_EXTENSION",
+      "AK_FILENAME": "AK_FILENAME",
+      "AK_FIREWALL_ALERTED_RULES": "AK_FIREWALL_ALERTED_RULES",
+      "AK_FIREWALL_DENY_RULEID": "AK_FIREWALL_DENY_RULEID",
+      "AK_FIREWALL_DETECTED_RULES": "AK_FIREWALL_DETECTED_RULES",
+      "AK_FIREWALL_MITIGATED_RULES": "AK_FIREWALL_MITIGATED_RULES",
+      "AK_FIREWALL_TRIGGERED_RULES": "AK_FIREWALL_TRIGGERED_RULES",
+      "AK_GHOST_IP": "AK_GHOST_IP",
+      "AK_GHOST_SERVICE_IP": "AK_GHOST_SERVICE_IP",
+      "AK_HOST": "AK_HOST",
+      "AK_HOST_CNAME_CHAIN": "AK_HOST_CNAME_CHAIN",
+      "AK_MAPRULE": "AK_MAPRULE",
+      "AK_METHOD": "AK_METHOD",
+      "AK_ORIGINAL_URL": "AK_ORIGINAL_URL",
+      "AK_ORIGIN_DNS_NAME": "AK_ORIGIN_DNS_NAME",
+      "AK_PATH": "AK_PATH",
+      "AK_PROTOCOL_NEGOTIATION": "AK_PROTOCOL_NEGOTIATION",
+      "AK_QUERY": "AK_QUERY",
+      "AK_REFERENCE_ID": "AK_REFERENCE_ID",
+      "AK_REQUEST_ID": "AK_REQUEST_ID",
+      "AK_SCHEME": "AK_SCHEME",
+      "AK_SLOT": "AK_SLOT",
+      "AK_TLS_CIPHER_NAME": "AK_TLS_CIPHER_NAME",
+      "AK_TLS_ENCRYPTION_BITS": "AK_TLS_ENCRYPTION_BITS",
+      "AK_TLS_PREFERRED_CIPHERS": "AK_TLS_PREFERRED_CIPHERS",
+      "AK_TLS_SNI_NAME": "AK_TLS_SNI_NAME",
+      "AK_TLS_VERSION": "AK_TLS_VERSION",
+      "AK_URL": "AK_URL"
+    },
+    "userPrefix": "user",
+    "userVariables": {}
+  },
+  "latestRuleFormat": "2026-01-09",
+  "ruleFormats": {
+    "2026-01-09": {
+      "behaviorVersions": {
+        "cpCode": "1.3",
+        "cachingTemplate": "1.0",
+        "originTemplate": "1.0"
+      },
+      "criteriaVersions": {
+        "filename": "1.1"
+      },
+      "settingsCategories": [
+        {
+          "categoryName": "Caching",
+          "behaviors": [ "cachingTemplate" ]
+        },
+        {
+          "categoryName": "Origin",
+          "behaviors": [ "setOrigin" ]
+        }
+      ]
+    }
+  },
+  "newEnvironmentVersionTemplate": {
+    "origins": [
+      {
+        "originName": "main",
+        "options": {}
+      }
+    ],
+    "defaultRuleSet": {
+      "defaultSettings": [
+        {
+          "name": "setOrigin",
+          "options": {
+            "originName": "main",
+            "namespace": "INLINE"
+          }
+        },
+        {
+          "name": "cachingTemplate",
+          "options": {}
+        }
+      ]
+    }
+  }
+}

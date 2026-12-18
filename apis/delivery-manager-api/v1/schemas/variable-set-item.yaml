@@ -1,0 +1,36 @@
+type: object
+description: |
+  Specifies details of a variable.
+x-akamai:
+  file-path: schemas/variable-set-item.yaml
+additionalProperties: false
+required:
+- variableName
+- variableValue
+- variableType
+- securityLevel
+properties:
+  description:
+    type: string
+    description: |
+      An optional description of the variable's purpose and usage.
+  dataType:
+    $ref: ./variable-data-type.yaml
+  securityLevel:
+    $ref: ./variable-security-level.yaml
+  variableName:
+    type: string
+    description: |
+      A meaningful name for the variable, unique within a set. You use it to reference the variable in your environment rule sets and other configuration settings.
+  variableSource:
+    $ref: ./variable-source.yaml
+  variableType:
+    $ref: ./variable-type.yaml
+  variableValue:
+    description: |
+      The initial value for the variable. This value may be overridden in specific environments. Use a string for `STRING` and `DURATION`, a number for `INTEGER`, a boolean for `BOOLEAN`, and an object matching the data-type schema for `NETSTORAGE` or `CPCODE`.
+    oneOf:
+    - type: string
+    - type: integer
+    - type: boolean
+    - type: object

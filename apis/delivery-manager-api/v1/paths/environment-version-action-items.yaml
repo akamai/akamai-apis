@@ -1,0 +1,41 @@
+x-akamai:
+  file-path: paths/environment-version-action-items.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/{version}/action-items
+x-akamai-descriptor-tools:
+  displayName: environmentVersionActionItems
+  group: Environment Version Action Items
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-environment-version-action-items
+  summary: List environment version action items
+  tags:
+  - Action items
+  description: |
+    This operation lists the steps you still need to complete before a new version of an environment is fully live. It returns one item for each hostname set whose latest version is routed to the environment, computed for that latest version. The `version` in the path identifies the environment version and is validated, but it doesn't change which hostname set versions are evaluated. Unrouted hostname sets aren't included.
+  responses:
+    200:
+      description: |
+        The response lists the action items, sorted by status and then by target name.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/environment-version-action-items-get-response.json
+          schema:
+            $ref: ../schemas/action-items-response.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

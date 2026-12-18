@@ -1,0 +1,30 @@
+type: object
+x-akamai:
+  file-path: schemas/origin-response.yaml
+required:
+- originName
+- contractId
+properties:
+  version:
+    $ref: version.yaml
+  allowedEdgeServices:
+    type: array
+    description: |
+      Lists workspaces authorized to reference this origin. If empty, you can reference this origin from all workspaces within the same contract.
+    minItems: 0
+    items:
+      type: string
+  contractId:
+    type: string
+    description: |
+      __Write-once__ Unique identifier for the contract, linking to billing or licensing agreements.
+    x-akamai:
+      write-once: true
+  originName:
+    type: string
+    description: |
+      __Write-once__ A name for the origin, unique within an account, starting with a lowercase letter and containing only dash-delimited lowercase alphanumeric characters.
+    x-akamai:
+      write-once: true
+    allOf:
+    - $ref: identifier-name-pattern.yaml

@@ -1,0 +1,26 @@
+type: object
+description: |
+  The default rule set of an environment version. Every field is optional. Each field you leave out falls back to its own default. If you leave out `defaultRuleSet` itself, the environment version inherits your product's default settings. Default settings and inline `rules` apply only if `ruleSetOrder` includes an enabled `default-rule-set` entry with the `INLINE_RULES` namespace. See the [Delivery Manager rules catalog](https://techdocs.akamai.com/delivery-mgr-rules/reference/delivery-manager-rules-api) for your product's default settings and all available behaviors.
+x-akamai:
+  file-path: schemas/default-rule-set.yaml
+properties:
+  defaultSettings:
+    type: array
+    description: |
+      Lists pre-defined settings templates optimized for your product. If you leave this out, Delivery Manager treats it as an empty list. When `defaultSettingsInheritProduct` is `true`, Delivery Manager matches each entry to a product default setting by its `name`. Any entry you add then replaces that product setting completely. Delivery Manager doesn't merge your options with the product's options. Any option you leave out falls back to the setting's own default, not the product's value. When `defaultSettingsInheritProduct` is `false`, Delivery Manager applies these entries on their own. If you repeat a `name`, Delivery Manager uses the last entry. For the settings available to your product and the options each one takes, see the [Delivery Manager rules catalog](https://techdocs.akamai.com/delivery-mgr-rules/reference/delivery-manager-rules-api).
+    items:
+      type: object
+  defaultSettingsEnabled:
+    type: boolean
+    description: |
+      Whether to apply a pre-defined, optimized group of features to your environment. Delivery Manager bases these on the `productId` you specified when [creating a workspace](https://techdocs.akamai.com/delivery-manager/reference/post-create-workspace). If you leave this out, Delivery Manager treats it as `true`. Set it to `false` to skip your product's default settings and the entries in `defaultSettings`. Delivery Manager then builds the environment version from `rules` alone, so you need to list the rules you need. Otherwise the configuration isn't valid. Responses include this field only when a value is stored for the environment version.
+  defaultSettingsInheritProduct:
+    type: boolean
+    description: |
+      Whether the environment version inherits your product's default settings. If you leave this out, Delivery Manager treats it as `true` and applies your product's default settings. Each entry you list in `defaultSettings` then replaces the product setting with the same `name`. When `true`, you also pick up any settings Akamai adds to the product defaults later. Those take effect the next time you create an environment version on a newer rule format. Set this to `false` to apply only the settings you list in `defaultSettings`. This field has no effect when you set `defaultSettingsEnabled` to `false`. Responses include this field only when a value is stored for the environment version.
+  rules:
+    type: array
+    description: |
+      Specifies inline rules you define. Use them for rapid execution and simple setups that don't need to be shared. If you leave this out, Delivery Manager treats it as an empty list. For the behaviors and match criteria you can use in a rule, see the [Delivery Manager rules catalog](https://techdocs.akamai.com/delivery-mgr-rules/reference/delivery-manager-rules-api).
+    items:
+      type: object

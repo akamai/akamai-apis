@@ -1,0 +1,106 @@
+x-akamai:
+  file-path: paths/workspace-variable-set-version.yaml
+  path-for-file: /workspaces/{workspaceName}/variable-set/versions/{version}
+x-akamai-descriptor-tools:
+  displayName: workspaceVariableSetVersion
+  group: Workspace Variable Set Version
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+get:
+  operationId: get-workspace-variable-set-version
+  summary: Get a variable set version
+  tags:
+  - Workspace variables
+  description: |
+    This operation gets details for a variable set version for use within rule sets. Variables reduce duplication and make your deployments more flexible, abstracting the detail away. You define global variables at the workspace level, setting overrides in specific environments as needed.
+  responses:
+    200:
+      description: |
+        The response shows details of the requested variable set.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-variable-set-version-get-response.json
+          schema:
+            $ref: ../schemas/workspace-variable-set-version-get-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    406:
+      $ref: ../errors/406.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-workspace-variable-set-version
+  summary: Update a variable set version
+  tags:
+  - Workspace variables
+  description: |
+    This operation updates a variable set and propagates changes to all locations that reference these variables within the workspace. You can modify a version until it is used in an activation.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/workspace-variable-set-version-put-request.json
+        schema:
+          $ref: ../schemas/workspace-variable-set-version-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated variable set version.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-variable-set-version-put-response.json
+          schema:
+            $ref: ../schemas/workspace-variable-set-version-put-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    413:
+      $ref: ../errors/413.yaml
+    415:
+      $ref: ../errors/415.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'
+  x-dm-ramd: true

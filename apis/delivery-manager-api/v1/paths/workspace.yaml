@@ -1,0 +1,121 @@
+x-akamai:
+  file-path: paths/workspace.yaml
+  path-for-file: /workspaces/{workspaceName}
+x-akamai-descriptor-tools:
+  displayName: Workspace
+  group: Workspace
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+get:
+  operationId: get-workspace
+  summary: Get a workspace
+  tags:
+  - Workspaces
+  description: |
+    This operation gets details for a workspace. A workspace is an organizational unit that contains all configuration components for your application or service, keeping its settings isolated from others within the same account.
+  responses:
+    200:
+      description: |
+        The response shows the details of the requested workspace.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-get-response.json
+          schema:
+            $ref: ../schemas/workspace-get-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    406:
+      $ref: ../errors/406.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'
+put:
+  operationId: put-update-workspace
+  summary: Update a workspace
+  tags:
+  - Workspaces
+  description: |
+    This operation modifies the description and group assignments for an existing workspace. Once you set the `productId`, `version`, and `contractId` fields when creating a workspace, you can't change them.
+  parameters:
+  - $ref: ../parameters/if-match-header.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/workspace-put-request.json
+        schema:
+          $ref: ../schemas/workspace-put-request.yaml
+  responses:
+    200:
+      description: |
+        The response reflects the updated workspace.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/workspace-put-response.json
+          schema:
+            $ref: ../schemas/workspace-put-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    413:
+      $ref: ../errors/413.yaml
+    415:
+      $ref: ../errors/415.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    action: EDIT
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'
+delete:
+  operationId: delete-workspace
+  summary: Delete a workspace
+  tags:
+  - Workspaces
+  description: |
+    This operation deletes a workspace, which you can only do after removing any environments, hostname sets, and rule sets it references.
+  responses:
+    204:
+      description: |
+        Successfully deleted the workspace.
+  x-dm-auth:
+    action: DELETE
+    mode: PRE_AUTH
+    objectType: WORKSPACE
+    target:
+      workspaceName: '{workspaceName}'

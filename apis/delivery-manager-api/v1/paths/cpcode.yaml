@@ -1,0 +1,45 @@
+x-akamai:
+  file-path: paths/cpcode.yaml
+  path-for-file: /cpcodes/{cpCodeId}
+x-akamai-descriptor-tools:
+  displayName: cpCode
+  group: CP Code
+parameters:
+- $ref: ../parameters/cpcode-id-path.yaml
+get:
+  operationId: get-cpcode
+  summary: Get a CP code
+  tags:
+  - CP codes
+  description: |
+    This operation gets details about a CP code, including its name, the date you created it, and the products assigned to it. A content provider (CP) code is an identifier Akamai assigns to track the traffic your application or service delivers. You apply CP codes in your rule sets to separate the traffic you want to account for independently, then use them to break out usage in your billing and traffic reports.
+
+    To change a CP code's name, time zone, or purgeability, use the [CP Codes and Reporting Groups API](https://techdocs.akamai.com/cp-codes/reference/api).
+  responses:
+    200:
+      description: |
+        The response shows the CP code's details.
+      content:
+        application/json:
+          example:
+            $ref: ../examples/cpcode-get-response.json
+          schema:
+            $ref: ../schemas/cpcode-get-response.yaml
+    400:
+      $ref: ../errors/400.yaml
+    401:
+      $ref: ../errors/401.yaml
+    403:
+      $ref: ../errors/403.yaml
+    404:
+      $ref: ../errors/404.yaml
+    405:
+      $ref: ../errors/405.yaml
+    406:
+      $ref: ../errors/406.yaml
+    429:
+      $ref: ../errors/429.yaml
+    500:
+      $ref: ../errors/500.yaml
+  x-dm-auth:
+    mode: MANUAL

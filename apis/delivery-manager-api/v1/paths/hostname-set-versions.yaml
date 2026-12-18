@@ -1,0 +1,97 @@
+x-akamai:
+  file-path: paths/hostname-set-versions.yaml
+  path-for-file: /workspaces/{workspaceName}/hostname-sets/{hostnameSetName}/versions
+x-akamai-descriptor-tools:
+  displayName: hostnameSetVersions
+  group: Hostname Set Versions
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/hostname-set-name-path.yaml
+post:
+  operationId: post-create-hostname-set-version
+  summary: Create a service hostname set version
+  tags:
+  - Service hostname versions
+  description: |
+    This operation creates a new version of a service hostname set. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version) a version until it's activated. Once you activate a version, you need to create a new one to edit it's settings. Use the `reuseVersions=true` query parameter to create a new version only when its content does't match an existing version.
+
+    Service hostnames are fully qualified domain names (FQDN) that resolve requests from a client to the Akamai edge server and identify traffic rules. You group hostnames into sets to centrally manage shared settings, including certificates, edge hostname assignments, and TLS, for reuse across environments.
+
+    Each hostname set has a configurable `versions_per_object` limit, defaulting to 400 existing versions. If creating a new version would exceed the limit, the operation returns a 422 resource quota problem with `limitKey`, `limit`, and `current`. Reusing an existing version doesn't consume another slot. The limit check is best effort under concurrent requests.
+
+    The configurable `hosts_per_account` limit defaults to 35,000 distinct hostnames across the account. Usage is counted case-insensitively from active staging and production versions and active development routes; development deactivations remain counted until successful. The account hostname quota headers report this usage, not the number of hostnames in this draft version.
+  parameters:
+  - $ref: ../parameters/reuse-versions-query.yaml
+  - $ref: ../parameters/include-cert-status-query.yaml
+  - $ref: ../parameters/include-dom-status-query.yaml
+  - $ref: ../parameters/validate-hostnames-query.yaml
+  - $ref: ../parameters/include-hostname-dns-status-query.yaml
+  - $ref: ../parameters/include-ehn-status-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/hostname-set-version-create-request.json
+        schema:
+          $ref: ../schemas/hostname-set-version-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the new service hostname set version, which you can GET at the URL in the `Location` header.
+
+        When available, the account hostname and version quota headers report independent best-effort snapshots after the operation. Version remaining capacity is the configured limit minus the existing version count, clamped to zero. These snapshots aren't reservations and can change concurrently; either pair of headers may be omitted if its snapshot can't be calculated.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+        Location:
+          $ref: ../headers/location.yaml
+        X-Limit-Hosts-Per-Account-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Hosts-Per-Account-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+        X-Limit-Versions-Limit:
+          $ref: ../headers/resource-limit.yaml
+        X-Limit-Versions-Remaining:
+          $ref: ../headers/resource-remaining.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-set-version-create-response.json
+          schema:
+            $ref: ../schemas/hostname-set-version-create-response.yaml
+    422:
+      $ref: ../errors/hostname-version-422.yaml
+  x-dm-auth:
+    mode: MANUAL
+  x-dm-ramd: true
+get:
+  operationId: get-hostname-set-versions
+  summary: List service hostname set versions
+  tags:
+  - Service hostname versions
+  description: |
+    This operation lists all versions of a service hostname set. You can [modify](https://techdocs.akamai.com/delivery-manager/reference/put-update-hostname-set-version) a version until it's activated. Once you activate a version, you need to [create](https://techdocs.akamai.com/delivery-manager/reference/post-create-hostname-set-version) a new one to edit its settings. Service hostnames are fully qualified domain names (FQDN) that resolve requests from a client to the Akamai edge server and identify traffic rules. You group hostnames into sets to centrally manage shared settings, including certificates, edge hostname assignments, and TLS, for reuse across environments.
+  parameters:
+  - $ref: ../parameters/page-query.yaml
+  - $ref: ../parameters/page-size-query.yaml
+  responses:
+    200:
+      description: |
+        The response lists details for all versions of a service hostname set.
+      headers:
+        Etag:
+          $ref: ../headers/etag.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/hostname-set-versions-get-response.json
+          schema:
+            $ref: ../schemas/hostname-set-versions-get-response.yaml
+  x-dm-auth:
+    action: VIEW
+    mode: PRE_AUTH
+    objectType: HOSTNAME_SET
+    target:
+      hostnameSetName: '{hostnameSetName}'
+      workspaceName: '{workspaceName}'

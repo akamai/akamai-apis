@@ -1,0 +1,40 @@
+x-akamai:
+  file-path: paths/edge-hostnames.yaml
+  path-for-file: /edge-hostnames
+x-akamai-descriptor-tools:
+  displayName: edgeHostnames
+  group: Edge Hostnames
+post:
+  operationId: post-edge-hostnames
+  summary: Create an edge hostname
+  tags:
+  - Edge hostnames
+  description: |
+    This operation creates a new edge hostname. An edge hostname is a DNS-based CNAME target that maps end-user traffic for your service hostnames to the optimal edge server rather than your origin. If you set the `pauseBeforeActivating` query to `true`, the system pauses the creation process after validation. This lets you review or adjust settings while the edge hostname is in the `STAGED` state before it goes live.
+  parameters:
+  - $ref: ../parameters/pause-before-activating-query.yaml
+  - $ref: ../parameters/group-id-query.yaml
+  - $ref: ../parameters/contract-id-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/edge-hostname-create-request.json
+        schema:
+          $ref: ../schemas/edge-hostname-create-request.yaml
+  responses:
+    201:
+      description: |
+        The response shows the newly created edge hostname. With `pauseBeforeActivating=true`, the `status` field shows `STAGED`.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/edge-hostname-create-response.json
+          schema:
+            $ref: ../schemas/edge-hostname-create-response.yaml
+  x-dm-auth:
+    mode: MANUAL

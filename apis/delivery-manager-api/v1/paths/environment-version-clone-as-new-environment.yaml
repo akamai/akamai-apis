@@ -1,0 +1,48 @@
+x-akamai:
+  file-path: paths/environment-version-clone-as-new-environment.yaml
+  path-for-file: /workspaces/{workspaceName}/environments/{environmentName}/versions/{version}/clone
+x-akamai-descriptor-tools:
+  displayName: environmentVersionCloneAsNewEnvironment
+  group: Environment Version Clone As New Environment
+parameters:
+- $ref: ../parameters/workspace-name-path.yaml
+- $ref: ../parameters/environment-name-path.yaml
+- $ref: ../parameters/version-path.yaml
+post:
+  operationId: post-environment-version-clone-as-new-environment
+  summary: Clone an environment version as a new environment
+  tags:
+  - Environment versions
+  description: |
+    This operation clones an existing environment version into a brand-new environment. It creates the environment from your request body, which is identical to [Create environment](https://techdocs.akamai.com/delivery-manager/reference/post-create-environment), then adds an initial version holding the source version's content, upgraded to the latest rule format. The new environment takes its required `profile` from your request body. For example, you can clone a `PRODUCTION` environment version into a `DEVELOPMENT` environment to test changes against it.
+
+    Custom rule sets belong to a single environment, so this operation re-creates each `CUSTOM_RULES` entry in the source's `ruleSetOrder`, including disabled ones, copying its rules verbatim. Rule set names and order stay the same, only the version references change. The cloned environment version pins the source's workspace variable set version, or a new version if another environment version already references it. Set `copyVariableOverrides` to `false` to skip the overridden values and fall back to original workspace variables.
+
+    This operation copies only the configuration, without service hostname sets, routes, or activations, so the new environment doesn't serve any traffic until you route a service hostname set version to it and activate both. It always runs as a batch. The response shows the batch ID, which you can [poll](https://techdocs.akamai.com/delivery-manager/reference/get-batch-status) at the URL in the `Location` header.
+
+    To create a new version inside the same environment instead, run the [copy](https://techdocs.akamai.com/delivery-manager/reference/post-environment-version-copy) operation.
+  parameters:
+  - $ref: ../parameters/copy-variable-overrides-query.yaml
+  requestBody:
+    required: true
+    content:
+      application/json:
+        example:
+          $ref: ../examples/environment-create-request.json
+        schema:
+          $ref: ../schemas/environment-create-request.yaml
+  responses:
+    202:
+      description: |
+        The response shows that the clone batch job started. To check its status or view the results once it completes, GET the URL in the `Location` header.
+      headers:
+        Location:
+          $ref: ../headers/location.yaml
+      content:
+        application/json:
+          example:
+            $ref: ../examples/batch-create-response.json
+          schema:
+            $ref: ../schemas/batch-create-response.yaml
+  x-dm-auth:
+    mode: MANUAL

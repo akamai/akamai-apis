@@ -1,0 +1,74 @@
+type: object
+description: |
+  Lists validation errors and warnings generated berofe activation. Each entry is a nested [RFC 7807](https://datatracker.ietf.org/doc/html/rfc7807) problem object for structured diagnostics.
+x-akamai:
+  file-path: schemas/validation-results.yaml
+additionalProperties: false
+properties:
+  errors:
+    type: array
+    description: |
+      Severe validation problems that block activations until resolved.
+    items:
+      type: object
+      additionalProperties: true
+      properties:
+        type:
+          type: string
+          description: |
+            Identifies the error case.
+          format: uri
+        title:
+          type: string
+          description: |
+            A summary of the error case.
+        detail:
+          type: string
+          description: |
+            Diagnostic instructions to locate and fix the problem.
+        instance:
+          type: string
+          description: |
+            Unique value generated for the error instance.
+        status:
+          type: integer
+          description: |
+            HTTP status code that categorizes the error.
+          minimum: 100
+          maximum: 600
+  rawMessages:
+    type: array
+    description: |
+      Validation raw messages. Alternate format of errors/warnings for UI to transform into internationalized strings. Only returned if requested by `includeRawMessages` parameter on request that creates the activation.
+    items: {}
+  warnings:
+    type: array
+    description: |
+      Validation warnings highlight rule, hostname, or certificate misconfigurations that need review before activation. While you can bypass these warnings during activation, ignoring them may lead to unexpected edge behavior.
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          description: |
+            Identifies the warning case.
+          format: uri
+        title:
+          type: string
+          description: |
+            A summary of the warning case.
+        detail:
+          type: string
+          description: |
+            Diagnostic instructions to locate and address the warning.
+        instance:
+          type: string
+          description: |
+            Unique value generated for the warning instance.
+        status:
+          type: integer
+          description: |
+            HTTP status code that categorizes the warning.
+          minimum: 100
+          maximum: 600

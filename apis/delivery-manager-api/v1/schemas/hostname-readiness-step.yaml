@@ -1,0 +1,45 @@
+type: object
+description: |
+  One step of a hostname readiness action item. Fields that don't apply to a step are omitted.
+x-akamai:
+  file-path: schemas/hostname-readiness-step.yaml
+required:
+- step
+- status
+properties:
+  blockedBy:
+    type: array
+    description: |
+      Reason codes for failures and routing, in precedence order. Empty when nothing is blocked. Omitted in step 1 when empty.
+    items:
+      $ref: hostname-readiness-blocked-reason.yaml
+  hostnamesBlocked:
+    type: integer
+    description: |
+      Steps 3 and 4, and step 1 only when the domain validation lookup failed. Hostnames that can't proceed until a failure is fixed or a prerequisite step is done.
+  hostnamesDeploying:
+    type: integer
+    description: |
+      Step 3 only. Hostnames whose certificate the system is deploying. No user action is needed.
+  hostnamesDone:
+    type: integer
+    description: |
+      Steps 1, 3, and 4. Hostnames that finished this step.
+  hostnamesReady:
+    type: integer
+    description: |
+      Steps 1, 3, and 4. Hostnames the user can act on.
+  productionActivationStatus:
+    $ref: hostname-readiness-network-activation-status.yaml
+  requires:
+    type: array
+    description: |
+      Steps 2, 3, and 4, only while the step is `NOT_APPLICABLE`. Names the first earlier step that isn't done.
+    items:
+      $ref: hostname-readiness-step-type.yaml
+  stagingActivationStatus:
+    $ref: hostname-readiness-network-activation-status.yaml
+  status:
+    $ref: hostname-readiness-step-status.yaml
+  step:
+    $ref: hostname-readiness-step-type.yaml

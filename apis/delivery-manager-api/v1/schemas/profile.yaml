@@ -1,0 +1,35 @@
+type: object
+description: |
+  A profile defines a blueprint for environments, establishing core settings such as persistence, routing, network targets, and history retention.
+x-akamai:
+  file-path: schemas/profile.yaml
+required:
+- useCase
+properties:
+  useCase:
+    type: string
+    description: |
+      The profile's use case, which determines the environment's target networks, routing, and persistence. You choose it when you create the environment and can't change it later.
+
+      <details>
+      <summary>
+      Show details on supported values
+      </summary>
+      <ul>
+      <li><code>PRODUCTION</code>. Serves live end-user traffic, with access to both the staging and production networks. Currently you can keep only one per workspace.</li>
+      <li><code>DEVELOPMENT</code>. Suits short-lived, iterative work on feature branches, and you can run several at a time. To carry test traffic to this environment, you set up a header-based route that reuses service hostname sets from your <code>PRODUCTION</code> or <code>TESTING</code> environments, eliminating the need for manual DNS or certificate management. Environments with this profile activate only on the <code>AKAMAI_DEVELOPMENT</code> network, while the service hostname set versions that route to them activate on <code>AKAMAI_STAGING</code>. The test token you route with expires after 30 days, after which you lose network access but keep the environment and its configuration. Reset the 30 days at your next activation or by <a href="ref:post-environment-token">replacing the token</a> directly. Either method issues a new token and invalidates the old one. See <code>developmentTestAccess</code> in <a href="ref:get-environment">Get an environment</a> for the current expiry.</li>
+      <li><code>TESTING</code>. Suits long-lived, non-production work such as regression testing, performance evaluation, and pre-production validation. You get the same network access as <code>PRODUCTION</code> for feature parity, and it runs until you deactivate it, so you can point CI/CD pipelines at it. You can keep several instances of these environments per workspace.</li>
+      </ul>
+      </details>
+    x-akamai:
+      enum-descriptions:
+        DEVELOPMENT: |
+          Suits short-lived, iterative work on feature branches, and you can run several at a time. To carry test traffic to this environment, you set up a header-based route that reuses service hostname sets from your `PRODUCTION` or `TESTING` environments, eliminating the need for manual DNS or certificate management. Environments with this profile activate only on the `AKAMAI_DEVELOPMENT` network, while the service hostname set versions that route to them activate on `AKAMAI_STAGING`. The test token you route with expires after 30 days, after which you lose network access but keep the environment and its configuration. Reset the 30 days at your next activation or by [replacing the token](https://techdocs.akamai.com/delivery-manager/reference/post-environment-token) directly. Either method issues a new token and invalidates the old one. See `developmentTestAccess` in [Get an environment](https://techdocs.akamai.com/delivery-manager/reference/get-environment) for the current expiry.
+        PRODUCTION: |
+          Serves live end-user traffic, with access to both the staging and production networks. Currently you can keep only one per workspace.
+        TESTING: |
+          Suits long-lived, non-production work such as regression testing, performance evaluation, and pre-production validation. You get the same network access as `PRODUCTION` for feature parity, and it runs until you deactivate it, so you can point CI/CD pipelines at it. You can keep several instances of these environments per workspace.
+    enum:
+    - PRODUCTION
+    - DEVELOPMENT
+    - TESTING
